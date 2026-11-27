@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fdf1ec" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Psicóloga em São Paulo | Terapia online · Maria Anunciata Caporrino</title>
+    <meta
+      name="description"
+      content="Psicoterapia online com Maria Anunciata Caporrino, psicóloga em São Paulo (CRP 06/88169). Adolescentes, adultos, casais e terceira idade. Mais de 20 anos de experiência."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Maria Anunciata Caporrino · Psicóloga" />
+    <meta property="og:title" content="Maria Anunciata Caporrino · Psicóloga em São Paulo" />
+    <meta
+      property="og:description"
+      content="Psicoterapia online para adolescentes, adultos, casais e terceira idade. Escuta cuidadosa, ética e mais de 20 anos de experiência."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/img/maria-doctoralia.jpg" fetchpriority="high" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var forced = /[?&]motion=1/.test(location.search);
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (forced) d.classList.add("force-motion");
+        if (!reduce || forced) d.classList.add("js-motion");
+        setTimeout(function () { d.classList.add("motion-failsafe"); }, 9000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
