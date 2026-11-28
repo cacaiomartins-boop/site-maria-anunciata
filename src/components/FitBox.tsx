@@ -1,10 +1,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { ScrollTrigger } from "../motion/setup";
 
 /**
  * Faz o conteúdo caber em 100svh no desktop (>=1024px e >=480px de altura).
- * Calcula a escala s = (altura da janela - paddings dos ancestrais) / altura natural (mín. .5, máx. 1)
- * e encolhe também a margem, para a seção continuar com 100svh sem vão.
+ * Escala s = (altura da janela - paddings dos ancestrais) / altura natural (mín. .5, máx. 1)
+ * e encolhe a margem junto, para a seção continuar com 100svh sem vão.
  */
 export function FitBox({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -13,8 +12,6 @@ export function FitBox({ children, className = "" }: { children: ReactNode; clas
     const el = ref.current;
     if (!el) return;
     const mq = matchMedia("(min-width:1024px) and (min-height:480px)");
-    let timer: number | undefined;
-    let last = 1;
 
     const apply = () => {
       el.style.transform = "";
@@ -27,8 +24,7 @@ export function FitBox({ children, className = "" }: { children: ReactNode; clas
           let p = el.parentElement;
           while (p) {
             const cs = getComputedStyle(p);
-            chrome +=
-              parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+            chrome += parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
             if (p.tagName === "SECTION" || p.tagName === "FOOTER") break;
             p = p.parentElement;
           }
@@ -41,11 +37,6 @@ export function FitBox({ children, className = "" }: { children: ReactNode; clas
         }
       }
       el.dataset.fit = s.toFixed(3);
-      if (Math.abs(s - last) > 0.002) {
-        last = s;
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
-      }
     };
 
     apply();
@@ -58,7 +49,6 @@ export function FitBox({ children, className = "" }: { children: ReactNode; clas
       ro.disconnect();
       window.removeEventListener("resize", apply);
       mq.removeEventListener("change", apply);
-      window.clearTimeout(timer);
     };
   }, []);
 

@@ -1,7 +1,4 @@
-import { useRef, type ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
-import { gsap } from "../motion/setup";
-import { useMM } from "../motion/hooks";
+import { type ReactNode } from "react";
 import { waLink, waText } from "../data/clinic";
 
 export function WhatsAppIcon({ className = "" }: { className?: string }) {
@@ -12,12 +9,9 @@ export function WhatsAppIcon({ className = "" }: { className?: string }) {
   );
 }
 
-type Variant = "primary" | "outline" | "light" | "ghost";
-const VARIANTS: Record<Variant, string> = {
-  primary: "bg-pink text-ivory shadow-pink hover:bg-pink-deep",
-  outline: "border border-pink/40 text-pink hover:border-pink hover:bg-pink hover:text-ivory",
-  light: "bg-ivory text-pink shadow-soft hover:bg-white",
-  ghost: "text-pink underline decoration-pink/30 underline-offset-[6px] hover:decoration-pink",
+const VARIANTS = {
+  primary: "bg-accent text-ivory hover:bg-accent-deep",
+  outline: "border border-accent/40 text-accent hover:border-accent hover:bg-accent hover:text-ivory",
 };
 
 export function WhatsAppButton({
@@ -25,66 +19,24 @@ export function WhatsAppButton({
   children,
   variant = "primary",
   size = "md",
-  icon = "whatsapp",
   className = "",
-  magnetic = true,
-  extra,
 }: {
   message?: string;
   children: ReactNode;
-  variant?: Variant;
+  variant?: keyof typeof VARIANTS;
   size?: "md" | "lg";
-  icon?: "whatsapp" | "arrow" | "none";
   className?: string;
-  magnetic?: boolean;
-  extra?: string;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  useMM(ref, ({ motion, fine }) => {
-    if (!motion || !fine || !magnetic || variant === "ghost") return;
-    const el = ref.current!;
-    const qx = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.5)" });
-    const qy = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.5)" });
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      qx((e.clientX - (r.left + r.width / 2)) * 0.18);
-      qy((e.clientY - (r.top + r.height / 2)) * 0.28);
-    };
-    const leave = () => {
-      qx(0);
-      qy(0);
-    };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    return () => {
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-    };
-  });
-
-  const sizes = size === "lg" ? "h-14 px-7 text-[1.02rem] sm:h-[3.75rem] sm:px-8" : "h-12 px-6 text-[0.95rem]";
-  const text = extra ? waText(`${message}`) : waText(message);
-
-  const track = () => {
-    const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
-    w.dataLayer?.push({ event: "whatsapp_click", message });
-    w.gtag?.("event", "whatsapp_click", { message });
-    w.fbq?.("track", "Contact");
-  };
-
+  const sizes = size === "lg" ? "h-[3.25rem] px-7 text-[1rem]" : "h-11 px-5 text-[.92rem]";
   return (
     <a
-      ref={ref}
-      href={waLink(text)}
+      href={waLink(waText(message))}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={track}
-      className={`inline-flex items-center justify-center gap-3 rounded-full font-medium tracking-[0.01em] transition-[color,background-color,border-color,box-shadow] duration-500 ease-[var(--ease-silk)] ${sizes} ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition-colors duration-500 ${sizes} ${VARIANTS[variant]} ${className}`}
     >
-      {icon === "whatsapp" && <WhatsAppIcon className="size-[1.15em]" />}
+      <WhatsAppIcon className="size-[1.1em]" />
       <span>{children}</span>
-      {icon === "arrow" && <ArrowRight className="size-[1.1em]" aria-hidden="true" />}
       <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
     </a>
   );

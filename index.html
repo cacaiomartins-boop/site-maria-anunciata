@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fdf1ec" />
+    <meta name="theme-color" content="#fbf7f4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Psicóloga em São Paulo | Terapia online · Maria Anunciata Caporrino</title>
     <meta
@@ -23,18 +23,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="/img/maria-doctoralia.jpg" fetchpriority="high" />
     <script>
       (function () {
-        var d = document.documentElement;
-        var forced = /[?&]motion=1/.test(location.search);
-        var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (forced) d.classList.add("force-motion");
-        if (!reduce || forced) d.classList.add("js-motion");
-        setTimeout(function () { d.classList.add("motion-failsafe"); }, 9000);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");
       })();
     </script>
   </head>

@@ -1,42 +1,48 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { ScrollTrigger, getLenis, startLenis, scrollToEl } from "../motion/setup";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { FloatingWhatsApp } from "./FloatingWhatsApp";
-import { Loader } from "./Loader";
 
 export function Layout() {
   const { pathname, hash } = useLocation();
 
+  // Entrada suave: observa os blocos .reveal da página atual
   useEffect(() => {
-    startLenis();
-  }, []);
-
-  useEffect(() => {
-    const go = () => {
-      if (hash) {
-        const el = document.getElementById(hash.slice(1));
-        if (el) {
-          scrollToEl(el, 1.1);
-          return;
-        }
-      }
-      const l = getLenis();
-      if (l) l.scrollTo(0, { immediate: true, force: true });
-      else window.scrollTo(0, 0);
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)"));
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((e) => e.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    els.forEach((e) => io.observe(e));
+    // segurança: nada fica escondido se o observador falhar
+    const t = window.setTimeout(() => els.forEach((e) => e.classList.add("is-in")), 6000);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(t);
     };
-    // espera a página nova montar e os ScrollTriggers medirem
+  }, [pathname]);
+
+  // Topo ao trocar de página; âncora quando vier de outra página
+  useEffect(() => {
     const t = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-      go();
-    }, 120);
+      if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+      else window.scrollTo(0, 0);
+    }, 60);
     return () => window.clearTimeout(t);
   }, [pathname, hash]);
 
   return (
     <>
-      <Loader />
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
@@ -45,7 +51,6 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <FloatingWhatsApp />
     </>
   );
 }
