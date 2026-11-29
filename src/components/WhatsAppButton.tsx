@@ -11,7 +11,8 @@ export function WhatsAppIcon({ className = "" }: { className?: string }) {
 
 const VARIANTS = {
   primary: "bg-accent text-ivory hover:bg-accent-deep",
-  outline: "border border-accent/40 text-accent hover:border-accent hover:bg-accent hover:text-ivory",
+  outline: "border border-accent/50 text-accent hover:border-accent hover:bg-accent hover:text-ivory",
+  light: "bg-sun text-ink hover:bg-white",
 };
 
 export function WhatsAppButton({
@@ -27,15 +28,15 @@ export function WhatsAppButton({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const sizes = size === "lg" ? "h-[3.25rem] px-7 text-[1rem]" : "h-11 px-5 text-[.92rem]";
+  const sizes = size === "lg" ? "min-h-[3.25rem] px-7 py-2.5 text-[1rem]" : "min-h-11 px-5 py-2 text-[.92rem]";
   return (
     <a
       href={waLink(waText(message))}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full font-medium transition-colors duration-500 ${sizes} ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-full text-center font-medium leading-snug transition-colors duration-500 ${sizes} ${VARIANTS[variant]} ${className}`}
     >
-      <WhatsAppIcon className="size-[1.1em]" />
+      <WhatsAppIcon className="size-[1.1em] shrink-0" />
       <span>{children}</span>
       <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
     </a>

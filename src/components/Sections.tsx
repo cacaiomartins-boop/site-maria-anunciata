@@ -1,8 +1,9 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plus } from "lucide-react";
-import { about, clinic, contact, faq, how, reviews, reviewsNote } from "../data/clinic";
-import { themes } from "../data/themes";
+import { about, approach, clinic, contact, faq, how, reviews, reviewsNote } from "../data/clinic";
+import { publicos, temas, type Theme } from "../data/themes";
+import { Flower } from "./Flower";
 import { Eyebrow, Reveal, rich } from "./ui";
 import { FitBox } from "./FitBox";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -47,28 +48,84 @@ export function About() {
   );
 }
 
+/* ---------- Abordagem ---------- */
+export function Approach() {
+  return (
+    <section id="abordagem" className="fit-section">
+      <div className="container-site w-full">
+        <FitBox>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-6">
+              <Eyebrow>Abordagem</Eyebrow>
+              <h2 className="h2-section">{rich(approach.title)}</h2>
+              <div className="mt-6 space-y-4 lg:text-[clamp(.95rem,2.3svh,1.1rem)] lg:leading-[1.65]">
+                {approach.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal as="ol" delay={120} className="self-center lg:col-span-6">
+              {approach.practices.map((s, i) => (
+                <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-5 last:border-b lg:py-[clamp(.6rem,2.4svh,1.3rem)]">
+                  <span className="font-display text-[1.6rem] font-semibold italic leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-[1.5rem] lg:text-[clamp(1.15rem,2.9svh,1.5rem)]">{s.title}</h3>
+                    <p className="mt-1 text-[1rem] leading-[1.6] lg:text-[clamp(.85rem,2.1svh,1rem)]">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </Reveal>
+          </div>
+          <Reveal delay={200} className="mt-10 lg:mt-[clamp(1rem,4svh,2.25rem)]">
+            <p className="eyebrow">{approach.momentsTitle}</p>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {approach.moments.map((m) => (
+                <li key={m} className="rounded-full border border-blue/30 bg-blue-soft px-5 py-2 text-[.95rem] font-medium leading-snug text-ink lg:text-[clamp(.8rem,2svh,.95rem)]">
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </FitBox>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Como posso ajudar ---------- */
+function ThemeList({ title, items }: { title: string; items: Theme[] }) {
+  return (
+    <div>
+      <p className="eyebrow !text-accent">{title}</p>
+      <ul className="mt-3 border-t border-line">
+        {items.map((t) => (
+          <li key={t.slug} className="border-b border-line">
+            <Link to={`/terapia/${t.slug}`} className="group flex items-start justify-between gap-4 py-4 lg:py-[clamp(.5rem,1.8svh,1rem)]">
+              <span>
+                <span className="block font-display text-[1.45rem] font-semibold leading-snug text-ink transition-colors group-hover:text-accent lg:text-[clamp(1.15rem,2.8svh,1.45rem)]">{t.label}</span>
+                <span className="mt-1 block text-[.98rem] leading-snug text-text lg:text-[clamp(.8rem,1.9svh,.98rem)]">{t.summary}</span>
+              </span>
+              <ArrowRight className="mt-2 size-4 shrink-0 text-accent transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Themes() {
   return (
-    <section id="como-ajudo" className="fit-section">
+    <section id="como-ajudo" className="fit-section bg-blue-soft/70">
       <div className="container-site w-full">
         <FitBox>
           <Reveal className="max-w-[40rem]">
             <Eyebrow>Como posso ajudar</Eyebrow>
             <h2 className="h2-section">{rich("Um espaço para compreender o que se repete *e construir outros caminhos.*")}</h2>
           </Reveal>
-          <Reveal as="ul" delay={120} className="mt-10 grid gap-x-8 gap-y-0 border-t border-line sm:grid-cols-2 lg:mt-[clamp(1rem,4svh,2.5rem)]">
-            {themes.map((t) => (
-              <li key={t.slug} className="border-b border-line">
-                <Link to={`/terapia/${t.slug}`} className="group flex items-start justify-between gap-4 py-5 lg:py-[clamp(.6rem,2svh,1.25rem)]">
-                  <span>
-                    <span className="block font-display text-[1.45rem] leading-tight text-ink transition-colors group-hover:text-accent lg:text-[clamp(1.15rem,2.9svh,1.45rem)]">{t.label}</span>
-                    <span className="mt-1 block text-[.92rem] leading-snug text-muted lg:text-[clamp(.8rem,1.9svh,.92rem)]">{t.summary}</span>
-                  </span>
-                  <ArrowRight className="mt-2 size-4 shrink-0 text-accent opacity-60 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+          <Reveal delay={120} className="mt-8 grid gap-x-12 gap-y-10 lg:mt-[clamp(.8rem,3svh,2rem)] lg:grid-cols-2">
+            <ThemeList title="O que eu trabalho" items={temas} />
+            <ThemeList title="Com quem eu trabalho" items={publicos} />
           </Reveal>
         </FitBox>
       </div>
@@ -79,7 +136,7 @@ export function Themes() {
 /* ---------- Como funciona ---------- */
 export function How() {
   return (
-    <section id="como-funciona" className="fit-section bg-blush/60">
+    <section id="como-funciona" className="fit-section bg-blush">
       <div className="container-site w-full">
         <FitBox>
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -87,10 +144,10 @@ export function How() {
               <Eyebrow>Como funciona</Eyebrow>
               <h2 className="h2-section max-w-[16ch]">{rich(how.title)}</h2>
               <p className="mt-6 max-w-[30rem] lg:text-[clamp(.95rem,2.3svh,1.0625rem)]">{how.text}</p>
-              <p className="mt-4 text-[.95rem] text-muted">{how.audience}</p>
+              <p className="mt-4 text-[1rem] text-muted">{how.audience}</p>
               <div className="mt-8">
-                <WhatsAppButton message="online" variant="outline">
-                  Saber sobre a terapia online
+                <WhatsAppButton message="geral">
+                  Agendar pelo WhatsApp
                 </WhatsAppButton>
               </div>
             </Reveal>
@@ -125,7 +182,7 @@ export function Reviews() {
               <h2 className="h2-section">{rich("Nas palavras de quem *já passou por aqui.*")}</h2>
             </div>
             <a href={clinic.doctoralia} target="_blank" rel="noopener noreferrer" className="u-link text-[.9rem] text-muted">
-              <span className="font-display text-[1.6rem] text-ink">{clinic.rating.value}</span> {clinic.rating.count} {clinic.rating.label}
+              <span className="font-display text-[1.6rem] font-semibold text-ink">{clinic.rating.value}</span> {clinic.rating.count} {clinic.rating.label}
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </Reveal>
@@ -203,10 +260,11 @@ export function Faq() {
 /* ---------- Contato ---------- */
 export function Contact() {
   return (
-    <section id="contato" className="fit-section bg-blush/60 text-center">
+    <section id="contato" className="fit-section bg-blush text-center">
       <div className="container-site w-full">
         <FitBox>
           <Reveal className="mx-auto max-w-[40rem]">
+            <Flower className="mx-auto mb-5 w-12 text-accent" strokeWidth={14} />
             <Eyebrow>Contato</Eyebrow>
             <h2 className="h2-section">{rich(contact.title)}</h2>
             <p className="mx-auto mt-5 max-w-[30rem]">{contact.text}</p>
@@ -215,8 +273,7 @@ export function Contact() {
                 Enviar uma mensagem
               </WhatsAppButton>
             </div>
-            <p className="mt-5 text-[.9rem] text-muted">
-              {clinic.whatsapp ? `WhatsApp ${clinic.whatsapp} · ` : ""}
+            <p className="mt-5 text-[.95rem] text-muted">
               {contact.hoursLine}
             </p>
           </Reveal>

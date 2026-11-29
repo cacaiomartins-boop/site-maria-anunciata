@@ -5,13 +5,13 @@ export const clinic = {
   firstName: "Maria Anunciata",
   fullName: "Maria Anunciata Caporrino Ribeiro de Barros",
   role: "Psicóloga",
-  registry: "CRP 06/88169", // Doctoralia mostra "CRP SP 88169" (São Paulo = 6ª região). TODO confirmar
+  registry: "CRP 06/88169", // confirmado no Cadastro do CFP e no cartão dela (28/11/2026)
   registryLink: "https://cadastro.cfp.org.br/",
   city: "São Paulo",
   years: 20, // "mais de 20 anos de experiência" (Doctoralia)
 
-  // TODO: número do WhatsApp dela (DDD + número, só dígitos, ex.: 11999998888). Vazio = abre o WhatsApp para escolher o contato.
-  whatsapp: "",
+  // WhatsApp dela (DDD + número, só dígitos), confirmado na reunião de 28/11/2026.
+  whatsapp: "11967154499",
   // TODO: e-mail (opcional)
   email: "",
   // TODO: domínio definitivo (ex.: https://www.marianunciata.com.br). Vazio = sem canonical.
@@ -43,36 +43,52 @@ export function waText(key: keyof typeof WA_MESSAGES | string): string {
 
 export const nav = [
   { label: "Sobre", href: "#sobre" },
+  { label: "Abordagem", href: "#abordagem" },
   { label: "Como posso ajudar", href: "#como-ajudo" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Dúvidas", href: "#duvidas" },
 ];
 
 export const hero = {
-  eyebrow: "Psicoterapia online · São Paulo",
+  eyebrow: "Psicoterapia psicodinâmica · Supervisão clínica",
   title: "Equilíbrio emocional começa por *se conhecer melhor.*",
   subtitle:
-    "Psicoterapia para adolescentes, adultos, casais e pessoas na terceira idade, com escuta cuidadosa, ética e mais de 20 anos de experiência.",
+    "Um espaço seguro de escuta acolhedora para compreender como as suas emoções, a sua história de vida e os processos inconscientes influenciam as suas escolhas e os seus relacionamentos hoje. Atendimento online, no Brasil e no exterior.",
 };
 
 export const about = {
   title: "Prazer, *eu sou a Maria Anunciata.*",
   paragraphs: [
-    "Sou psicóloga, pedagoga e supervisora na área clínica. São mais de 20 anos acompanhando a saúde mental e emocional de adolescentes, adultos, casais e pessoas na terceira idade.",
-    "Fiz aprimoramento no Instituto Sedes Sapientiae, com foco em Terapia de Casal e Orientação Familiar. Hoje dedico minha prática clínica à dependência emocional e ao acolhimento no luto.",
+    "Sou psicóloga, pedagoga e supervisora na área clínica. São mais de 20 anos acompanhando a saúde mental e emocional de adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que vivem no exterior.",
+    "Fiz aprimoramento no Instituto Sedes Sapientiae, com foco em Terapia de Casal e Orientação Familiar. Hoje dedico minha prática clínica à dependência emocional e ao acolhimento nas perdas.",
     "Trabalhei muitos anos na educação, e isso me ensinou a olhar para a família inteira, não só para quem chega. Na terapia, o objetivo é sempre o mesmo: mais equilíbrio, autoconhecimento e autonomia.",
   ],
   facts: [
     { label: "Formação", value: "Psicologia e Pedagogia" },
     { label: "Aprimoramento", value: "Instituto Sedes: Terapia de Casal e Orientação Familiar" },
-    { label: "Foco atual", value: "Dependência emocional e luto" },
+    { label: "Foco atual", value: "Dependência emocional e perdas" },
     { label: "Certificado", value: "Prevenção do suicídio e luto" },
   ],
 };
 
+export const approach = {
+  title: "Psicoterapia *psicodinâmica.*",
+  paragraphs: [
+    "É um espaço seguro e confidencial de escuta, reflexão e autoconhecimento. Derivada da psicanálise, busca compreender como as experiências passadas, as emoções e os processos inconscientes influenciam o jeito como pensamos, sentimos e nos relacionamos hoje.",
+    "Muitas vezes repetimos os mesmos padrões nas relações, no trabalho ou diante das frustrações, sem saber o porquê. O trabalho ajuda a iluminar essas raízes emocionais, para que você faça escolhas mais livres e conscientes.",
+  ],
+  practices: [
+    { title: "Escuta sem julgamentos", text: "Você fala com liberdade sobre angústias, sonhos, memórias e sentimentos, no seu próprio tempo." },
+    { title: "Compreensão de padrões", text: "Juntos, identificamos conflitos internos e defesas emocionais que podem gerar sofrimento ou bloqueios hoje." },
+    { title: "Ressignificação", text: "Ao entender a origem das emoções, é possível elaborar experiências difíceis e criar novas formas de lidar consigo e com o mundo." },
+  ],
+  momentsTitle: "Momentos da vida em que costuma ser indicada",
+  moments: ["Início ou término de relacionamentos", "Mudanças nas fases do desenvolvimento", "Mudanças de carreira", "Mudanças de estado civil"],
+};
+
 export const how = {
   title: "Terapia online, *onde você estiver.*",
-  text: "Atendo por videochamada, com a mesma escuta e o mesmo cuidado de um consultório. Basta um lugar reservado e fones de ouvido. O sigilo é o mesmo, e o atendimento vale para São Paulo e todo o Brasil.",
+  text: "Atendo por videochamada, com escuta cuidadosa e sigilo. Basta um lugar reservado e fones de ouvido. O atendimento vale para todo o Brasil e também para brasileiros que moram no exterior.",
   audience: "Adolescentes, adultos, casais e pessoas na terceira idade.",
   steps: [
     { title: "Uma mensagem", text: "Você chama no WhatsApp e combinamos o dia e o horário." },
@@ -92,10 +108,10 @@ export const reviewsNote = "Trechos de opiniões verificadas no Doctoralia. Para
 
 export const faq = [
   { q: "Como é a primeira sessão?", a: "É uma conversa sem pressa. Você conta o que está vivendo, eu escuto e explico como posso ajudar. Ao final, você decide se quer seguir comigo." },
-  { q: "A terapia online funciona de verdade?", a: "Sim. Com um lugar reservado, boa conexão e fones de ouvido, a escuta e o vínculo acontecem como no consultório. Muitas pessoas preferem pela praticidade." },
+  { q: "A terapia online funciona de verdade?", a: "Sim. Com um lugar reservado, boa conexão e fones de ouvido, a escuta e o vínculo se constroem pela tela. Muitas pessoas preferem pela praticidade." },
   { q: "Meus assuntos ficam em sigilo?", a: "Sim. O sigilo é um princípio do Código de Ética do Psicólogo e vale para todas as sessões e para qualquer idade." },
-  { q: "Quanto custa e como pago?", a: "Os valores são informados pelo WhatsApp, de forma reservada. Emito recibo para você pedir reembolso ao seu plano de saúde, se ele permitir." },
-  { q: "Você atende adolescentes, casais e idosos?", a: "Sim. Atendo adolescentes, adultos, casais e pessoas na terceira idade. No trabalho com adolescentes, também oriento a família. Não atendo crianças." },
+  { q: "Como agendo e quanto custa?", a: "O agendamento é feito pelo WhatsApp, onde também informo os valores, de forma reservada. Emito recibo para você pedir reembolso ao seu plano de saúde, se ele permitir." },
+  { q: "Quem você atende?", a: "Adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que moram no exterior. No trabalho com adolescentes, também oriento a família. Não atendo crianças." },
   { q: "Preciso estar em crise para começar?", a: "Não. Muita gente começa por querer se conhecer melhor, melhorar uma relação ou fazer escolhas com mais segurança." },
 ];
 

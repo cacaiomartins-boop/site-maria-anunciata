@@ -28,7 +28,12 @@ export function FitBox({ children, className = "" }: { children: ReactNode; clas
             if (p.tagName === "SECTION" || p.tagName === "FOOTER") break;
             p = p.parentElement;
           }
-          s = Math.max(0.5, Math.min(1, (window.innerHeight - chrome) / h));
+          // o cabeçalho fixo cobre o topo: garante que o conteúdo não fique por baixo dele
+          const sec = el.closest("section");
+          const pt = sec ? parseFloat(getComputedStyle(sec).paddingTop) : 0;
+          const bar = document.querySelector<HTMLElement>("header [data-bar]")?.offsetHeight ?? 0;
+          const reserve = Math.max(0, bar + 8 - pt) * 2;
+          s = Math.max(0.5, Math.min(1, (window.innerHeight - chrome - reserve) / h));
           if (s < 0.995) {
             el.style.transformOrigin = "50% 50%";
             el.style.transform = `scale(${s})`;

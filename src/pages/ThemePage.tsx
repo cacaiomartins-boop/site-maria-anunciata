@@ -20,13 +20,13 @@ export default function ThemePage() {
 function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeBySlug>> }) {
   const p = theme.page;
   const others = themes.filter((t) => t.slug !== theme.slug);
-  const msg = `me identifiquei com o tema ${theme.label}. Gostaria de agendar um horário.`;
+  const msg = theme.waMsg ?? `me identifiquei com o tema ${theme.label}. Gostaria de agendar um horário.`;
 
   return (
     <>
       <Seo
-        title={`Terapia para ${theme.label.toLowerCase()} em São Paulo e online · ${clinic.name}`}
-        description={`${theme.summary} Psicoterapia online com ${clinic.name}, psicóloga (${clinic.registry}).`}
+        title={`${theme.seoTitle ?? `Terapia para ${theme.label.toLowerCase()} online`} · ${clinic.name}`}
+        description={`${theme.summary} Com ${clinic.name}, psicóloga (${clinic.registry}), online.`}
         path={`/terapia/${theme.slug}`}
         faqItems={p.faq}
       />
@@ -44,12 +44,12 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
                   <li aria-current="page" className="text-ink">{theme.label}</li>
                 </ol>
               </nav>
-              <Eyebrow className="mt-10">Psicoterapia · {theme.label}</Eyebrow>
-              <h1 className="mt-5 max-w-[18ch] text-[clamp(2.4rem,6vw,4.2rem)] leading-[1.06] lg:text-[clamp(2.2rem,min(5vw,8svh),4.2rem)]">
+              <Eyebrow className="mt-10">{theme.eyebrow ?? `Psicoterapia · ${theme.label}`}</Eyebrow>
+              <h1 className="mt-5 max-w-[18ch] text-[clamp(2.4rem,6vw,4.2rem)] leading-[1.14] lg:text-[clamp(2.2rem,min(5vw,8svh),4.2rem)]">
                 {p.h1a} <br />
                 <em>{p.h1b}</em>
               </h1>
-              <p className="mt-6 max-w-[36rem] text-[1.08rem]">{p.intro}</p>
+              <p className="mt-6 max-w-[36rem] text-[1.15rem] text-ink/90">{p.intro}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <WhatsAppButton size="lg" message={msg}>
                   Conversar sobre isso

@@ -13,7 +13,7 @@ export function Footer() {
             <p className="mt-5 max-w-[22rem] text-[.92rem] text-muted">
               {clinic.fullName.replace(" Ribeiro de Barros", "")} · {clinic.registry}
               <br />
-              Terapia online para São Paulo e todo o Brasil.
+              Terapia online para todo o Brasil e brasileiros no exterior.
             </p>
           </div>
           <nav aria-label="Rodapé">

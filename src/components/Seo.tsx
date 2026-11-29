@@ -50,10 +50,10 @@ export function Seo({ title, description, path = "/", faqItems, home }: Props) {
         description,
         ...(clinic.siteUrl ? { url: clinic.siteUrl } : {}),
         image: clinic.siteUrl ? clinic.siteUrl + clinic.photo : undefined,
-        areaServed: [{ "@type": "City", name: "São Paulo" }, { "@type": "Country", name: "Brasil" }],
+        areaServed: [{ "@type": "Country", name: "Brasil" }],
         availableLanguage: "pt-BR",
         sameAs: [clinic.doctoralia],
-        knowsAbout: ["Psicoterapia", "Terapia de casal", "Dependência emocional", "Luto", "Ansiedade", "Terceira idade", "Adolescentes"],
+        knowsAbout: ["Psicoterapia psicodinâmica", "Supervisão clínica", "Terapia de casal", "Dependência emocional", "Luto", "Ansiedade", "Terceira idade", "Adolescentes"],
       });
     }
     const items = faqItems ?? (home ? faq : undefined);

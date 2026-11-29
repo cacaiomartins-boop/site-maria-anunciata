@@ -1,11 +1,13 @@
-// Temas atendidos (cards do carrossel e páginas /terapia/:slug). Baseado no perfil do Doctoralia e na conversa.
+// Temas e públicos atendidos (cartões da página inicial e páginas /terapia/:slug).
+// group "tema" = o que ela trabalha; group "publico" = com quem ela trabalha. Baseado no Doctoralia e nas conversas.
 export type Theme = {
   slug: string;
-  icon: "heart" | "link" | "wind" | "sprout" | "users" | "compass" | "sun" | "cloud";
+  group: "tema" | "publico";
   label: string;
-  question: string; // título do card (com *itálico*)
   summary: string;
-  cta: string;
+  seoTitle?: string; // título do Google (padrão: "Terapia para <tema> online")
+  eyebrow?: string; // rótulo acima do título da página (padrão: "Psicoterapia · <tema>")
+  waMsg?: string; // mensagem do WhatsApp (padrão: "me identifiquei com o tema ...")
   page: {
     h1a: string;
     h1b: string; // linha 2 em itálico
@@ -18,22 +20,22 @@ export type Theme = {
 };
 
 export const themes: Theme[] = [
+  /* ---------- O que trabalho ---------- */
   {
     slug: "dependencia-emocional",
-    icon: "link",
-    label: "Dependência emocional",
-    question: "Você *precisa do outro* para se sentir inteiro?",
-    summary: "Relações em que você se anula, cede demais ou teme ficar sozinho. Um caminho para recuperar a sua voz.",
-    cta: "Conversar sobre isso",
+    group: "tema",
+    label: "Dependência emocional e vínculos",
+    summary: "Falhas de vínculo na infância, conflitos que se repetem, dificuldade de pôr limites e medo de intimidade ou de abandono.",
     page: {
       h1a: "Amar não precisa doer",
       h1b: "nem fazer você se perder.",
       intro:
-        "A dependência emocional pode aparecer no casamento, na família, entre amigos ou no trabalho. A terapia ajuda a fortalecer a autoconfiança e a fazer escolhas com mais autonomia e sentido.",
+        "A dependência emocional pode aparecer no casamento, na família, entre amigos ou no trabalho. Muitas vezes ela nasce de falhas de vínculo na infância. A terapia ajuda a fortalecer a autoconfiança e a fazer escolhas com mais autonomia e sentido.",
       recognize: [
         "Você faz de tudo para não perder a pessoa, mesmo quando isso te machuca.",
-        "Sente que sozinho não consegue decidir, ou que a sua opinião vale menos.",
-        "Fica obcecado por alguém que não corresponde, e sem interesse por quem quer estar com você.",
+        "Tem dificuldade de dizer não e de estabelecer limites.",
+        "Sente medo de intimidade ou de ser abandonado.",
+        "Vive conflitos que se repetem em relações familiares, amorosas, de amizade ou sociais.",
         "Passa de uma relação difícil para outra parecida.",
       ],
       ways: [
@@ -50,88 +52,56 @@ export const themes: Theme[] = [
     },
   },
   {
-    slug: "relacionamentos-e-separacao",
-    icon: "heart",
-    label: "Relacionamentos e términos",
-    question: "O fim de uma relação *deixou tudo fora do lugar?*",
-    summary: "Términos, separações e relações que machucam. Espaço para se reorganizar e seguir com mais clareza.",
-    cta: "Quero cuidar de mim",
+    slug: "luto-e-perdas",
+    group: "tema",
+    label: "Luto e perdas",
+    summary: "Não só a morte de alguém: o fim de uma relação, mudanças de carreira ou de estado civil e as passagens da vida.",
     page: {
-      h1a: "Depois de uma separação,",
-      h1b: "é possível se reencontrar.",
+      h1a: "Toda perda merece cuidado,",
+      h1b: "não só a de quem morreu.",
       intro:
-        "Terminar uma relação, ou perceber que ela faz mal, mexe com a identidade, com a rotina e com os planos. A terapia oferece um lugar seguro para atravessar esse período e reconstruir os próprios caminhos.",
+        "O luto não é só a morte de alguém. Ele também aparece no fim de um relacionamento, numa mudança de carreira ou de estado civil, na passagem de uma fase da vida para outra. Ofereço um acolhimento humanizado, no tempo de cada um.",
       recognize: [
-        "Você revive a conversa final e não consegue virar a página.",
-        "Sente que perdeu a referência de quem era sem o outro.",
-        "Percebe sinais de uma relação tóxica, mas não sabe como sair ou o que fazer depois.",
-        "Tem medo de repetir a mesma história.",
+        "Uma relação terminou e você não consegue virar a página.",
+        "Uma mudança de carreira ou de estado civil deixou tudo fora do lugar.",
+        "Uma fase da vida acabou e você sente falta de quem era.",
+        "A perda aconteceu há dias ou há anos, e ainda dói do mesmo jeito.",
+        "Todos esperam que você já esteja bem.",
       ],
       ways: [
-        { title: "Acolher a dor", text: "Dar espaço ao que você sente, no seu tempo, sem pressa para melhorar." },
-        { title: "Reorganizar a vida", text: "Retomar rotina, vínculos e planos com mais segurança." },
-        { title: "Aprender com a história", text: "Entender o que você quer e o que não aceita mais em uma relação." },
+        { title: "Acolher o que você sente", text: "Dar lugar à tristeza, à saudade e a tudo o que vier, sem pressa." },
+        { title: "Respeitar o seu tempo", text: "Cada luto é único. Não há etapas certas nem prazo para terminar." },
+        { title: "Reconstruir significados", text: "Encontrar novos sentidos para a vida depois da perda." },
       ],
       approach:
-        "Acompanho términos, separações e relações difíceis com escuta cuidadosa e ética. Não tenho pressa nem julgamento: o processo é conduzido junto com você, para que as próximas escolhas sejam mais livres.",
+        "O acolhimento nas perdas é um dos focos do meu trabalho. Tenho certificado em Prevenção do Suicídio e Luto e atuo também com familiares que enfrentam essas situações.",
       faq: [
-        { q: "Quanto tempo leva para superar uma separação?", a: "Não existe prazo certo. Cada pessoa tem o seu tempo, e a terapia ajuda a atravessar esse período com mais apoio." },
-        { q: "O que é uma relação tóxica?", a: "É uma relação em que há desrespeito, controle ou desgaste constantes. Na terapia, ajudo você a reconhecer esses sinais e a decidir o que fazer." },
-      ],
-    },
-  },
-  {
-    slug: "terapia-de-casal",
-    icon: "users",
-    label: "Terapia de casal",
-    question: "Vocês *ainda conseguem conversar* de verdade?",
-    summary: "Orientação para casais e famílias, com aprimoramento no Instituto Sedes. Dialogar de novo e construir acordos.",
-    cta: "Conversar sobre isso",
-    page: {
-      h1a: "Dois jeitos de ser",
-      h1b: "e um jeito novo de conversar.",
-      intro:
-        "A terapia de casal não procura culpados. Ela cria um espaço onde cada um é escutado, e onde o casal pode olhar para o que se repete e construir acordos que funcionem para os dois.",
-      recognize: [
-        "As conversas viram discussão, ou o silêncio toma conta.",
-        "Vocês convivem, mas se sentem distantes.",
-        "Há uma decisão importante a tomar e nenhum dos dois sabe como falar sobre ela.",
-        "Querem se entender, mesmo que o caminho seja o de se separar com respeito.",
-      ],
-      ways: [
-        { title: "Escutar o outro", text: "Criar um diálogo em que cada um pode falar sem ser interrompido." },
-        { title: "Entender os padrões", text: "Perceber o que se repete na relação e o que cada um traz da própria história." },
-        { title: "Combinar acordos", text: "Definir o que é possível e importante para os dois, com clareza." },
-      ],
-      approach:
-        "Tenho aprimoramento no Instituto Sedes Sapientiae em Terapia de Casal e Orientação Familiar. Conduzo as sessões com ética e imparcialidade, por videochamada, para que o casal participe do conforto da sua casa.",
-      faq: [
-        { q: "O casal precisa estar de acordo para começar?", a: "O ideal é que os dois queiram participar, mas o primeiro contato pode ser feito por um só, para entender como funciona." },
-        { q: "A terapia de casal serve para quem está pensando em se separar?", a: "Sim. Ela pode ajudar a decidir com clareza e, se for o caso, a se separar de forma respeitosa." },
+        { q: "Fim de relacionamento e mudanças também são luto?", a: "Sim. Toda perda importante, seja de uma pessoa, de uma relação, de um trabalho ou de uma fase da vida, pede um processo de elaboração. A terapia ajuda nesse caminho." },
+        { q: "É normal sentir que não passa?", a: "Sim. O luto não segue um calendário. A terapia ajuda a conviver com a perda de um jeito que permita viver novamente." },
+        { q: "Posso procurar ajuda para uma perda antiga?", a: "Pode. Perdas antigas, que nunca foram elaboradas, também merecem cuidado." },
       ],
     },
   },
   {
     slug: "ansiedade-panico-fobias",
-    icon: "wind",
-    label: "Ansiedade, pânico e fobias",
-    question: "A sua mente *não desliga* nem quando você quer?",
-    summary: "Preocupação constante, medo e sensação de perder o controle. Ferramentas para voltar a respirar com mais calma.",
-    cta: "Quero cuidar de mim",
+    group: "tema",
+    label: "Ansiedade, angústia e pânico",
+    summary: "Preocupação constante, angústia, medos e sensação de vazio. Entender o que está por trás e lidar com mais calma.",
     page: {
       h1a: "Dá para viver",
       h1b: "com a mente mais leve.",
       intro:
-        "A ansiedade, o pânico e as fobias têm efeitos reais no corpo e na rotina. Na terapia, você entende o que está por trás e aprende a lidar com isso de um jeito mais tranquilo.",
+        "A ansiedade, a angústia, o pânico e as fobias têm efeitos reais no corpo e na rotina. Na terapia, você entende o que está por trás e aprende a lidar com isso de um jeito mais tranquilo.",
       recognize: [
         "Os pensamentos aceleram e você não consegue parar de antecipar o pior.",
+        "Sente angústia ou uma sensação de vazio sem saber explicar.",
         "Evita lugares, pessoas ou situações por medo de passar mal.",
         "Sente o corpo reagir antes de entender o que está acontecendo.",
         "Percebe que a preocupação atrapalha o sono, o trabalho ou as relações.",
       ],
       ways: [
         { title: "Entender os gatilhos", text: "Identificar o que dispara a ansiedade e o que ela tenta proteger." },
-        { title: "Ferramentas práticas", text: "Aprender formas de acalmar o corpo e a mente no dia a dia." },
+        { title: "Compreender as raízes", text: "Olhar para a história e para os conflitos internos que sustentam o sofrimento." },
         { title: "Novos jeitos de lidar", text: "Construir uma relação mais tranquila com o medo e a incerteza." },
       ],
       approach:
@@ -143,43 +113,44 @@ export const themes: Theme[] = [
     },
   },
   {
-    slug: "luto-e-perdas",
-    icon: "sprout",
-    label: "Luto e perdas",
-    question: "Como seguir *depois de uma perda?*",
-    summary: "Acolhimento humanizado, no tempo de cada um, para atravessar a perda e reconstruir significados.",
-    cta: "Conversar sobre isso",
+    slug: "depressao-e-estresse",
+    group: "tema",
+    label: "Tristeza, estresse e autoestima",
+    summary: "Tristeza persistente, desânimo, estresse, insegurança e autocrítica excessiva, além de marcas de experiências difíceis.",
     page: {
-      h1a: "A saudade não tem prazo,",
-      h1b: "mas você não precisa atravessá-la só.",
+      h1a: "Você pode ser cuidado",
+      h1b: "mesmo quando se acostumou a cuidar.",
       intro:
-        "O luto pode vir pela morte de alguém, por uma separação, uma mudança ou o fim de uma fase. Ofereço um suporte humanizado, pautado no respeito, no tempo individual e no acolhimento de que você precisa.",
+        "Cansaço, tristeza prolongada, estresse, insegurança e marcas de experiências difíceis pedem atenção. A terapia é um espaço para entender o que se passa e recuperar o equilíbrio, aos poucos.",
       recognize: [
-        "A perda aconteceu há dias ou há anos, e ainda dói do mesmo jeito.",
-        "Você sente culpa, raiva ou vazio e não sabe com quem falar.",
-        "Todos esperam que você já esteja bem.",
-        "Percebe que a vida segue, mas você se sente parado.",
+        "Falta energia, e coisas simples parecem pesadas.",
+        "Você se cobra demais e tem dificuldade de se valorizar.",
+        "O estresse do trabalho ou da casa não dá trégua.",
+        "Uma experiência difícil do passado ainda aparece no presente.",
+        "Você quer melhorar, mas não sabe por onde começar.",
       ],
       ways: [
-        { title: "Acolher o que você sente", text: "Dar lugar à tristeza, à saudade e a tudo o que vier, sem pressa." },
-        { title: "Respeitar o seu tempo", text: "Cada luto é único. Não há etapas certas nem prazo para terminar." },
-        { title: "Reconstruir significados", text: "Encontrar novos sentidos para a vida depois da perda." },
+        { title: "Entender o que está acontecendo", text: "Dar nome ao que você sente e ao que está por trás disso." },
+        { title: "Recuperar o equilíbrio", text: "Reorganizar rotina, limites e cuidados consigo." },
+        { title: "Elaborar o vivido", text: "Dar um lugar às experiências difíceis, no seu ritmo." },
       ],
       approach:
-        "O acolhimento no luto é um dos focos do meu trabalho. Tenho certificado em Prevenção do Suicídio e Luto e atuo também com familiares que enfrentam essas situações.",
+        "Acompanho depressão, estresse e transtorno de estresse pós-traumático com escuta qualificada e atenção ao tempo de cada pessoa. Quando necessário, oriento a buscar também o apoio médico.",
       faq: [
-        { q: "É normal sentir que não passa?", a: "Sim. O luto não segue um calendário. A terapia ajuda a conviver com a perda de um jeito que permita viver novamente." },
-        { q: "Posso procurar ajuda para um luto antigo?", a: "Pode. Perdas antigas, que nunca foram elaboradas, também merecem cuidado." },
+        { q: "Terapia substitui o acompanhamento médico?", a: "Não. Em alguns casos o acompanhamento médico é necessário. A terapia pode caminhar junto, e eu oriento quando isso é recomendado." },
+        { q: "E se eu estiver muito mal agora?", a: "Em emergência, ligue 188 (CVV, 24 horas) ou 192 (SAMU). Fale também com alguém de confiança. Você não precisa enfrentar isso sozinho." },
       ],
     },
   },
+
+  /* ---------- Com quem trabalho ---------- */
   {
     slug: "adolescentes",
-    icon: "compass",
+    group: "publico",
     label: "Adolescentes",
-    question: "Seu filho *está se descobrindo* e tudo ficou difícil?",
-    summary: "Identidade, conflitos com a família e escolhas. Um espaço para o adolescente falar, com orientação aos pais.",
-    cta: "Conversar sobre isso",
+    summary: "Identidade, conflitos com a família e escolhas, com orientação aos pais.",
+    seoTitle: "Psicóloga para adolescentes online",
+    eyebrow: "Psicoterapia · Adolescentes",
     page: {
       h1a: "Crescer é difícil,",
       h1b: "e ninguém precisa fazer isso sozinho.",
@@ -205,12 +176,43 @@ export const themes: Theme[] = [
     },
   },
   {
+    slug: "terapia-de-casal",
+    group: "publico",
+    label: "Terapia de casal",
+    summary: "Orientação para casais e famílias, com aprimoramento no Instituto Sedes. Dialogar de novo e construir acordos.",
+    seoTitle: "Terapia de casal online",
+    eyebrow: "Psicoterapia · Casais",
+    page: {
+      h1a: "Dois jeitos de ser",
+      h1b: "e um jeito novo de conversar.",
+      intro:
+        "A terapia de casal não procura culpados. Ela cria um espaço onde cada um é escutado, e onde o casal pode olhar para o que se repete e construir acordos que funcionem para os dois.",
+      recognize: [
+        "As conversas viram discussão, ou o silêncio toma conta.",
+        "Vocês convivem, mas se sentem distantes.",
+        "Há uma decisão importante a tomar e nenhum dos dois sabe como falar sobre ela.",
+        "Querem se entender, mesmo que o caminho seja o de se separar com respeito.",
+      ],
+      ways: [
+        { title: "Escutar o outro", text: "Criar um diálogo em que cada um pode falar sem ser interrompido." },
+        { title: "Entender os padrões", text: "Perceber o que se repete na relação e o que cada um traz da própria história." },
+        { title: "Combinar acordos", text: "Definir o que é possível e importante para os dois, com clareza." },
+      ],
+      approach:
+        "Tenho aprimoramento no Instituto Sedes Sapientiae em Terapia de Casal e Orientação Familiar. Conduzo as sessões com ética e imparcialidade, por videochamada, para que o casal participe do conforto da sua casa.",
+      faq: [
+        { q: "O casal precisa estar de acordo para começar?", a: "O ideal é que os dois queiram participar, mas o primeiro contato pode ser feito por um só, para entender como funciona." },
+        { q: "A terapia de casal serve para quem está pensando em se separar?", a: "Sim. Ela pode ajudar a decidir com clareza e, se for o caso, a se separar de forma respeitosa." },
+      ],
+    },
+  },
+  {
     slug: "terceira-idade",
-    icon: "sun",
+    group: "publico",
     label: "Terceira idade",
-    question: "Esta fase da vida *também pode ser leve.*",
     summary: "Escuta para quem está envelhecendo e para as famílias. Saúde emocional, convívio e sentido.",
-    cta: "Quero cuidar de mim",
+    seoTitle: "Psicóloga para a terceira idade online",
+    eyebrow: "Psicoterapia · Terceira idade",
     page: {
       h1a: "Cada fase da vida",
       h1b: "tem as suas vantagens.",
@@ -236,36 +238,72 @@ export const themes: Theme[] = [
     },
   },
   {
-    slug: "depressao-e-estresse",
-    icon: "cloud",
-    label: "Estresse, tristeza e trauma",
-    question: "Você *está cansado* de segurar tudo sozinho?",
-    summary: "Depressão, estresse e experiências difíceis do passado. Acolhimento para recuperar energia e esperança.",
-    cta: "Quero cuidar de mim",
+    slug: "brasileiros-no-exterior",
+    group: "publico",
+    label: "Brasileiros no exterior",
+    summary: "Atendimento online em português para quem vive fora do Brasil: adaptação, saudade e escolhas em outro país.",
+    seoTitle: "Psicóloga online para brasileiros no exterior",
+    eyebrow: "Psicoterapia · Brasileiros no exterior",
+    waMsg: "sou brasileiro(a) e moro fora do Brasil. Gostaria de saber como funciona o atendimento.",
     page: {
-      h1a: "Você pode ser cuidado",
-      h1b: "mesmo quando se acostumou a cuidar.",
+      h1a: "Longe de casa,",
+      h1b: "você não precisa ficar sem escuta.",
       intro:
-        "Cansaço, tristeza prolongada, estresse e marcas de experiências difíceis pedem atenção. A terapia é um espaço para entender o que se passa e recuperar o equilíbrio, aos poucos.",
+        "Viver em outro país pode trazer liberdade, mas também saudade, solidão e dúvidas sobre quem somos. A terapia online, em português, é um espaço para elaborar essa experiência, de onde você estiver.",
       recognize: [
-        "Falta energia, e coisas simples parecem pesadas.",
-        "O estresse do trabalho ou da casa não dá trégua.",
-        "Uma experiência difícil do passado ainda aparece no presente.",
-        "Você quer melhorar, mas não sabe por onde começar.",
+        "Sente saudade da família, da língua e dos costumes.",
+        "A adaptação a outro país, cultura ou trabalho pesa mais do que o esperado.",
+        "Falta um lugar para falar de si na sua própria língua.",
+        "Tem dúvidas sobre voltar, ficar ou recomeçar.",
       ],
       ways: [
-        { title: "Entender o que está acontecendo", text: "Dar nome ao que você sente e ao que está por trás disso." },
-        { title: "Recuperar o equilíbrio", text: "Reorganizar rotina, limites e cuidados consigo." },
-        { title: "Elaborar o vivido", text: "Dar um lugar às experiências difíceis, no seu ritmo." },
+        { title: "Escuta em português", text: "Um espaço para dizer o que sente com as palavras que são suas." },
+        { title: "Elaborar a mudança", text: "Dar lugar às perdas e às conquistas de viver em outro país." },
+        { title: "Decidir com calma", text: "Pensar os próximos passos sem pressa e sem julgamento." },
       ],
       approach:
-        "Acompanho depressão, estresse e transtorno de estresse pós-traumático com escuta qualificada e atenção ao tempo de cada pessoa. Quando necessário, oriento a buscar também o apoio médico.",
+        "Atendo brasileiros que vivem no exterior por videochamada, com a mesma escuta e o mesmo sigilo. Os horários são combinados pelo WhatsApp.",
       faq: [
-        { q: "Terapia substitui o acompanhamento médico?", a: "Não. Em alguns casos o acompanhamento médico é necessário. A terapia pode caminhar junto, e eu oriento quando isso é recomendado." },
-        { q: "E se eu estiver muito mal agora?", a: "Em emergência, ligue 188 (CVV, 24 horas) ou 192 (SAMU). Fale também com alguém de confiança. Você não precisa enfrentar isso sozinho." },
+        { q: "Você atende quem mora fora do Brasil?", a: "Sim. O atendimento é por videochamada, então é possível de onde você estiver. Combinamos os horários pelo WhatsApp." },
+        { q: "O atendimento é em português?", a: "Sim. A terapia acontece em português." },
+      ],
+    },
+  },
+  {
+    slug: "supervisao-clinica",
+    group: "publico",
+    label: "Supervisão clínica",
+    summary: "Para estudantes de Psicologia e recém-formados: suporte teórico e técnico na abordagem psicodinâmica.",
+    seoTitle: "Supervisão clínica psicodinâmica para estudantes e recém-formados",
+    eyebrow: "Supervisão clínica",
+    waMsg: "gostaria de saber mais sobre a supervisão clínica.",
+    page: {
+      h1a: "Os primeiros atendimentos",
+      h1b: "ficam mais seguros acompanhados.",
+      intro:
+        "A supervisão clínica oferece suporte teórico e técnico na abordagem psicodinâmica para estudantes de Psicologia e profissionais recém-formados que buscam segurança e aprofundamento nos primeiros atendimentos.",
+      recognize: [
+        "Você começou a atender e sente insegurança com os casos.",
+        "Quer entender melhor o que acontece na sessão e como conduzi-la.",
+        "Busca aprofundar a teoria psicodinâmica na prática.",
+        "Precisa de um espaço para pensar o caso com ética e cuidado.",
+      ],
+      ways: [
+        { title: "Pensar o caso", text: "Olhar para o que a pessoa traz e para o que a sessão mobiliza em você." },
+        { title: "Aprofundar a teoria", text: "Relacionar os conceitos psicodinâmicos com a prática do consultório." },
+        { title: "Ganhar segurança", text: "Construir confiança para conduzir os atendimentos com ética." },
+      ],
+      approach:
+        "Sou psicóloga e supervisora na área clínica, com mais de 20 anos de experiência. A supervisão é voltada para estudantes de Psicologia e profissionais recém-formados.",
+      faq: [
+        { q: "Quem pode participar?", a: "Estudantes de Psicologia e profissionais recém-formados que atendem ou vão começar a atender." },
+        { q: "Como funcionam formato e valores?", a: "Conversamos pelo WhatsApp para combinar o formato, os horários e os valores." },
       ],
     },
   },
 ];
+
+export const temas = themes.filter((t) => t.group === "tema");
+export const publicos = themes.filter((t) => t.group === "publico");
 
 export const themeBySlug = (slug?: string) => themes.find((t) => t.slug === slug);

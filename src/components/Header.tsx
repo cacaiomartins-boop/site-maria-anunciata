@@ -42,16 +42,16 @@ export function Header() {
           <Wordmark />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {nav.map((n) => (
-            <SectionLink key={n.href} href={n.href} className="text-[.92rem] text-ink/80 transition-colors hover:text-accent">
+            <SectionLink key={n.href} href={n.href} className="whitespace-nowrap text-[.92rem] text-ink transition-colors hover:text-accent">
               {n.label}
             </SectionLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex">
+          <span className="hidden whitespace-nowrap sm:inline-flex lg:hidden xl:inline-flex">
             <WhatsAppButton message="header" variant="outline">
               Agendar conversa
             </WhatsAppButton>

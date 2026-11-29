@@ -26,13 +26,23 @@ export function Flower({ className = "", strokeWidth = 14 }: { className?: strin
   );
 }
 
+// Símbolo da psicologia (Ψ) dentro de um anel, como no cartão dela.
+export function Psi({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="42" strokeWidth="3.5" />
+      <path d="M30 26V46C30 59 39 65 50 65C61 65 70 59 70 46V26M50 20V80" strokeWidth="6" />
+    </svg>
+  );
+}
+
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <Flower className="w-8 text-accent" strokeWidth={16} />
+      <Psi className="size-10 text-blue" />
       <span className="flex flex-col leading-none">
         <span className="whitespace-nowrap font-display text-[1rem] font-medium uppercase tracking-[0.2em] sm:text-[1.08rem]">Maria Anunciata</span>
-        <span className="mt-1 text-[0.58rem] font-medium uppercase tracking-[0.42em] text-muted">Psicóloga</span>
+        <span className="mt-1.5 text-[0.6rem] font-medium uppercase tracking-[0.42em] text-muted">Psicóloga</span>
       </span>
     </span>
   );
