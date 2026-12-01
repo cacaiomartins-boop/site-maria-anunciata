@@ -44,7 +44,7 @@ export function Header() {
 
         <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {nav.map((n) => (
-            <SectionLink key={n.href} href={n.href} className="whitespace-nowrap text-[.92rem] text-ink transition-colors hover:text-accent">
+            <SectionLink key={n.href} href={n.href} className="whitespace-nowrap text-[1rem] text-ink transition-colors hover:text-accent">
               {n.label}
             </SectionLink>
           ))}

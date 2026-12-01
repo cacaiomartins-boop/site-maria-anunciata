@@ -5,6 +5,7 @@ import { clinic } from "../data/clinic";
 import { Seo } from "../components/Seo";
 import { Eyebrow, Reveal, rich } from "../components/ui";
 import { FitBox } from "../components/FitBox";
+import { PsiWatermark, Sparkles } from "../components/Flower";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { FaqList } from "../components/Sections";
 import { SectionLink } from "../components/Header";
@@ -25,17 +26,19 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
   return (
     <>
       <Seo
-        title={`${theme.seoTitle ?? `Terapia para ${theme.label.toLowerCase()} online`} · ${clinic.name}`}
+        title={`${theme.seoTitle ?? `Psicoterapia para ${theme.label.toLowerCase()} online`} · ${clinic.name}`}
         description={`${theme.summary} Com ${clinic.name}, psicóloga (${clinic.registry}), online.`}
         path={`/terapia/${theme.slug}`}
         faqItems={p.faq}
       />
 
-      <section className="flex min-h-[100svh] flex-col justify-center pb-16 pt-28 lg:pt-[clamp(4.5rem,11svh,6rem)] lg:pb-4">
-        <div className="container-site">
+      <section className="relative flex min-h-[100svh] flex-col justify-center overflow-clip pb-16 pt-28 lg:pt-[clamp(4.5rem,11svh,6rem)] lg:pb-4">
+        <PsiWatermark className="-right-20 top-20 size-[34rem] max-lg:hidden" />
+        <Sparkles className="right-[14%] top-[26%] hidden lg:block" />
+        <div className="container-site relative z-[2]">
           <FitBox>
             <Reveal>
-              <nav aria-label="Você está em" className="text-[.85rem] text-muted">
+              <nav aria-label="Você está em" className="t-small text-muted">
                 <ol className="flex flex-wrap items-center gap-2">
                   <li><Link to="/" className="hover:text-accent">Início</Link></li>
                   <li aria-hidden="true">/</li>
@@ -49,13 +52,13 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
                 {p.h1a} <br />
                 <em>{p.h1b}</em>
               </h1>
-              <p className="mt-6 max-w-[36rem] text-[1.15rem] text-ink/90">{p.intro}</p>
+              <p className="t-lead mt-6 max-w-[38rem] text-ink/90">{p.intro}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <WhatsAppButton size="lg" message={msg}>
                   Conversar sobre isso
                 </WhatsAppButton>
                 <SectionLink href="#como-funciona" className="u-link text-accent">
-                  Como funciona a terapia
+                  Como funciona a psicoterapia
                 </SectionLink>
               </div>
             </Reveal>
@@ -73,7 +76,7 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
               </Reveal>
               <Reveal as="ul" delay={120} className="border-b border-line lg:col-span-7">
                 {p.recognize.map((r) => (
-                  <li key={r} className="border-t border-line py-5 font-display text-[1.4rem] leading-snug text-ink lg:py-[clamp(.7rem,2.6svh,1.4rem)] lg:text-[clamp(1.1rem,2.8svh,1.5rem)]">
+                  <li key={r} className="t-h3 border-t border-line py-5 !leading-snug lg:py-[clamp(.7rem,2.6svh,1.4rem)]">
                     {r}
                   </li>
                 ))}
@@ -87,20 +90,20 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
         <div className="container-site w-full">
           <FitBox>
             <Reveal>
-              <Eyebrow>Como a terapia ajuda</Eyebrow>
+              <Eyebrow>Como a psicoterapia ajuda</Eyebrow>
               <h2 className="h2-section max-w-[20ch]">{rich("Um caminho *no seu ritmo.*")}</h2>
             </Reveal>
             <Reveal as="ul" delay={120} className="mt-10 grid gap-8 md:grid-cols-3 lg:mt-[clamp(1rem,4svh,2.5rem)]">
               {p.ways.map((w, i) => (
                 <li key={w.title} className="border-t border-line pt-5">
                   <span className="font-display text-[1.3rem] italic text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-1 text-[1.5rem] lg:text-[clamp(1.2rem,3svh,1.5rem)]">{w.title}</h3>
-                  <p className="mt-2 text-[.98rem] leading-[1.65] lg:text-[clamp(.85rem,2.1svh,.98rem)]">{w.text}</p>
+                  <h3 className="t-h3 mt-1">{w.title}</h3>
+                  <p className="t-body mt-2">{w.text}</p>
                 </li>
               ))}
             </Reveal>
             <Reveal className="mt-10 max-w-[40rem] lg:mt-[clamp(1rem,4svh,2.5rem)]">
-              <p className="text-text">{p.approach}</p>
+              <p className="t-body text-text">{p.approach}</p>
               <div className="mt-6">
                 <WhatsAppButton message={msg} variant="outline">
                   Agendar uma conversa
@@ -138,7 +141,7 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
               {others.map((t) => (
                 <li key={t.slug} className="border-b border-line">
                   <Link to={`/terapia/${t.slug}`} className="group flex items-center justify-between gap-4 py-4 lg:py-[clamp(.5rem,1.8svh,1rem)]">
-                    <span className="font-display text-[1.3rem] text-ink transition-colors group-hover:text-accent lg:text-[clamp(1.05rem,2.6svh,1.3rem)]">{t.label}</span>
+                    <span className="t-h3 transition-colors group-hover:text-accent">{t.label}</span>
                     <ArrowRight className="size-4 text-accent opacity-60" aria-hidden="true" />
                   </Link>
                 </li>

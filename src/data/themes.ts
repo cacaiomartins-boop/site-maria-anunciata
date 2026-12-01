@@ -5,7 +5,7 @@ export type Theme = {
   group: "tema" | "publico";
   label: string;
   summary: string;
-  seoTitle?: string; // título do Google (padrão: "Terapia para <tema> online")
+  seoTitle?: string; // título do Google (padrão: "Psicoterapia para <tema> online")
   eyebrow?: string; // rótulo acima do título da página (padrão: "Psicoterapia · <tema>")
   waMsg?: string; // mensagem do WhatsApp (padrão: "me identifiquei com o tema ...")
   page: {
@@ -25,18 +25,19 @@ export const themes: Theme[] = [
     slug: "dependencia-emocional",
     group: "tema",
     label: "Dependência emocional e vínculos",
-    summary: "Falhas de vínculo na infância, conflitos que se repetem, dificuldade de pôr limites e medo de intimidade ou de abandono.",
+    summary: "Falhas de vínculo na infância, conflitos que se repetem, dificuldade de estabelecer limites, medo de intimidade ou de abandono, baixa autoestima, insegurança, autocrítica excessiva e marcas de experiências difíceis.",
     page: {
       h1a: "Amar não precisa doer",
       h1b: "nem fazer você se perder.",
       intro:
-        "A dependência emocional pode aparecer no casamento, na família, entre amigos ou no trabalho. Muitas vezes ela nasce de falhas de vínculo na infância. A terapia ajuda a fortalecer a autoconfiança e a fazer escolhas com mais autonomia e sentido.",
+        "A dependência emocional pode aparecer no casamento, na família, entre amigos ou no trabalho. Muitas vezes ela nasce de falhas de vínculo na infância e vem junto com baixa autoestima, insegurança e autocrítica excessiva. A psicoterapia ajuda a fortalecer a autoconfiança e a fazer escolhas com mais autonomia e sentido.",
       recognize: [
         "Você faz de tudo para não perder a pessoa, mesmo quando isso te machuca.",
         "Tem dificuldade de dizer não e de estabelecer limites.",
         "Sente medo de intimidade ou de ser abandonado.",
-        "Vive conflitos que se repetem em relações familiares, amorosas, de amizade ou sociais.",
-        "Passa de uma relação difícil para outra parecida.",
+        "Vive conflitos que se repetem em relações familiares, amorosas, de amizade ou sociais, passando de uma relação difícil para outra parecida.",
+        "Sente insegurança, baixa autoestima ou se cobra demais.",
+        "Carrega marcas de experiências difíceis que ainda aparecem nas suas relações.",
       ],
       ways: [
         { title: "Entender o padrão", text: "Olhar para a história que se repete e compreender de onde ela vem." },
@@ -46,8 +47,8 @@ export const themes: Theme[] = [
       approach:
         "Dedico minha pesquisa e minha prática clínica às dinâmicas de dependência afetivo-emocional, sejam conjugais, familiares, sociais ou profissionais. O objetivo é sempre a sua autonomia: confiar em si e realizar escolhas genuínas.",
       faq: [
-        { q: "Dependência emocional é amar demais?", a: "Não. Amar é diferente de se anular. Na dependência, a pessoa abre mão de si para manter o vínculo. Na terapia, trabalhamos para que o afeto não custe a sua identidade." },
-        { q: "Posso fazer terapia mesmo estando na relação?", a: "Sim. Muitas pessoas começam ainda dentro do relacionamento. O foco é você, e o que fizer sentido a partir daí é decisão sua." },
+        { q: "Dependência emocional é amar demais?", a: "Não. Amar é diferente de se anular. Na dependência, a pessoa abre mão de si para manter o vínculo. Na psicoterapia, trabalhamos para que o afeto não custe a sua identidade." },
+        { q: "Posso fazer psicoterapia mesmo estando na relação?", a: "Sim. Muitas pessoas começam ainda dentro do relacionamento. O foco é você, e o que fizer sentido a partir daí é decisão sua." },
       ],
     },
   },
@@ -55,14 +56,14 @@ export const themes: Theme[] = [
     slug: "luto-e-perdas",
     group: "tema",
     label: "Luto e perdas",
-    summary: "Não só a morte de alguém: o fim de uma relação, mudanças de carreira ou de estado civil e as passagens da vida.",
+    summary: "Não só a morte de alguém, como também o fim de uma relação, o divórcio, mudanças de carreira ou de estado civil e as fases do desenvolvimento da vida.",
     page: {
       h1a: "Toda perda merece cuidado,",
       h1b: "não só a de quem morreu.",
       intro:
-        "O luto não é só a morte de alguém. Ele também aparece no fim de um relacionamento, numa mudança de carreira ou de estado civil, na passagem de uma fase da vida para outra. Ofereço um acolhimento humanizado, no tempo de cada um.",
+        "O luto não é só a morte de alguém. Ele também aparece no fim de um relacionamento, no divórcio, numa mudança de carreira ou de estado civil, na passagem de uma fase do desenvolvimento para outra. Ofereço um acolhimento humanizado, no tempo de cada um.",
       recognize: [
-        "Uma relação terminou e você não consegue virar a página.",
+        "Uma relação terminou, ou veio um divórcio, e você não consegue virar a página.",
         "Uma mudança de carreira ou de estado civil deixou tudo fora do lugar.",
         "Uma fase da vida acabou e você sente falta de quem era.",
         "A perda aconteceu há dias ou há anos, e ainda dói do mesmo jeito.",
@@ -76,8 +77,8 @@ export const themes: Theme[] = [
       approach:
         "O acolhimento nas perdas é um dos focos do meu trabalho. Tenho certificado em Prevenção do Suicídio e Luto e atuo também com familiares que enfrentam essas situações.",
       faq: [
-        { q: "Fim de relacionamento e mudanças também são luto?", a: "Sim. Toda perda importante, seja de uma pessoa, de uma relação, de um trabalho ou de uma fase da vida, pede um processo de elaboração. A terapia ajuda nesse caminho." },
-        { q: "É normal sentir que não passa?", a: "Sim. O luto não segue um calendário. A terapia ajuda a conviver com a perda de um jeito que permita viver novamente." },
+        { q: "Fim de relacionamento e mudanças também são luto?", a: "Sim. Toda perda importante, seja de uma pessoa, de uma relação, de um trabalho ou de uma fase da vida, pede um processo de elaboração. A psicoterapia ajuda nesse caminho." },
+        { q: "É normal sentir que não passa?", a: "Sim. O luto não segue um calendário. A psicoterapia ajuda a conviver com a perda de um jeito que permita viver novamente." },
         { q: "Posso procurar ajuda para uma perda antiga?", a: "Pode. Perdas antigas, que nunca foram elaboradas, também merecem cuidado." },
       ],
     },
@@ -86,12 +87,12 @@ export const themes: Theme[] = [
     slug: "ansiedade-panico-fobias",
     group: "tema",
     label: "Ansiedade, angústia e pânico",
-    summary: "Preocupação constante, angústia, medos e sensação de vazio. Entender o que está por trás e lidar com mais calma.",
+    summary: "Preocupação constante, angústia, medos e sensação de vazio, em transtornos de ansiedade e na síndrome do pânico. Entender o que está por trás e lidar com mais clareza.",
     page: {
       h1a: "Dá para viver",
       h1b: "com a mente mais leve.",
       intro:
-        "A ansiedade, a angústia, o pânico e as fobias têm efeitos reais no corpo e na rotina. Na terapia, você entende o que está por trás e aprende a lidar com isso de um jeito mais tranquilo.",
+        "A ansiedade, a angústia, o pânico e as fobias têm efeitos reais no corpo e na rotina. Na psicoterapia, você entende o que está por trás e aprende a lidar com isso com mais clareza.",
       recognize: [
         "Os pensamentos aceleram e você não consegue parar de antecipar o pior.",
         "Sente angústia ou uma sensação de vazio sem saber explicar.",
@@ -107,37 +108,37 @@ export const themes: Theme[] = [
       approach:
         "Acompanho transtornos de ansiedade, pânico e fobias com escuta cuidadosa, respeitando o seu tempo. Como uma paciente já escreveu, aprender a lidar com a ansiedade muda a forma de viver o dia a dia.",
       faq: [
-        { q: "A terapia online ajuda na ansiedade?", a: "Sim. Conversar de um lugar seguro, como a sua casa, muitas vezes facilita o início do processo." },
-        { q: "Preciso de medicação?", a: "A avaliação de medicação é feita por médico. Se for o caso, posso orientar a procurar esse apoio, e a terapia segue junto." },
+        { q: "A psicoterapia online ajuda na ansiedade?", a: "Sim. Conversar de um lugar seguro, como a sua casa, muitas vezes facilita o início do processo." },
+        { q: "Preciso de medicação?", a: "A avaliação de medicação é feita por médico. Se for o caso, posso orientar a procurar esse apoio, e a psicoterapia segue junto." },
       ],
     },
   },
   {
     slug: "depressao-e-estresse",
     group: "tema",
-    label: "Tristeza, estresse e autoestima",
-    summary: "Tristeza persistente, desânimo, estresse, insegurança e autocrítica excessiva, além de marcas de experiências difíceis.",
+    label: "Tristeza, estresse e depressão",
+    summary: "Tristeza persistente, desânimo, estresse, depressão e distúrbios alimentares.",
     page: {
       h1a: "Você pode ser cuidado",
       h1b: "mesmo quando se acostumou a cuidar.",
       intro:
-        "Cansaço, tristeza prolongada, estresse, insegurança e marcas de experiências difíceis pedem atenção. A terapia é um espaço para entender o que se passa e recuperar o equilíbrio, aos poucos.",
+        "Cansaço, tristeza prolongada, estresse e depressão pedem atenção. A psicoterapia é um espaço para entender o que se passa e recuperar o equilíbrio, aos poucos.",
       recognize: [
         "Falta energia, e coisas simples parecem pesadas.",
-        "Você se cobra demais e tem dificuldade de se valorizar.",
+        "Uma tristeza persistente não vai embora, e você não sabe explicar por quê.",
         "O estresse do trabalho ou da casa não dá trégua.",
-        "Uma experiência difícil do passado ainda aparece no presente.",
+        "A sua relação com a comida ou com o corpo tem causado sofrimento.",
         "Você quer melhorar, mas não sabe por onde começar.",
       ],
       ways: [
         { title: "Entender o que está acontecendo", text: "Dar nome ao que você sente e ao que está por trás disso." },
         { title: "Recuperar o equilíbrio", text: "Reorganizar rotina, limites e cuidados consigo." },
-        { title: "Elaborar o vivido", text: "Dar um lugar às experiências difíceis, no seu ritmo." },
+        { title: "Cuidar com apoio", text: "Quando necessário, a psicoterapia caminha junto com o acompanhamento médico." },
       ],
       approach:
-        "Acompanho depressão, estresse e transtorno de estresse pós-traumático com escuta qualificada e atenção ao tempo de cada pessoa. Quando necessário, oriento a buscar também o apoio médico.",
+        "Acompanho depressão, estresse, transtorno de estresse pós-traumático e distúrbios alimentares com escuta qualificada e atenção ao tempo de cada pessoa. Quando necessário, oriento a buscar também o apoio médico.",
       faq: [
-        { q: "Terapia substitui o acompanhamento médico?", a: "Não. Em alguns casos o acompanhamento médico é necessário. A terapia pode caminhar junto, e eu oriento quando isso é recomendado." },
+        { q: "A psicoterapia substitui o acompanhamento médico?", a: "Não. Em alguns casos o acompanhamento médico é necessário. A psicoterapia pode caminhar junto, e eu oriento quando isso é recomendado." },
         { q: "E se eu estiver muito mal agora?", a: "Em emergência, ligue 188 (CVV, 24 horas) ou 192 (SAMU). Fale também com alguém de confiança. Você não precisa enfrentar isso sozinho." },
       ],
     },
@@ -148,27 +149,27 @@ export const themes: Theme[] = [
     slug: "adolescentes",
     group: "publico",
     label: "Adolescentes",
-    summary: "Identidade, conflitos com a família e escolhas, com orientação aos pais.",
+    summary: "Identidade, conflitos com a família, escolhas e busca de autonomia.",
     seoTitle: "Psicóloga para adolescentes online",
     eyebrow: "Psicoterapia · Adolescentes",
     page: {
       h1a: "Crescer é difícil,",
       h1b: "e ninguém precisa fazer isso sozinho.",
       intro:
-        "Na adolescência, é natural questionar os pais, a sociedade e a si mesmo. Esse movimento ajuda a construir a identidade, mas pode vir com angústia, conflitos e dúvidas. A terapia oferece um lugar para ser escutado, sem julgamento.",
+        "Na adolescência, é natural questionar os pais, a sociedade e a si mesmo. Esse movimento ajuda a construir a identidade, mas pode vir com angústia, conflitos e dúvidas. A psicoterapia oferece um lugar para ser escutado, sem julgamento.",
       recognize: [
         "Seu filho está mais fechado, irritado ou isolado.",
         "As conversas em casa viram briga.",
         "Há pressão por escolhas, desempenho, aparência ou grupo de amigos.",
-        "Você, como pai ou mãe, quer ajudar e não sabe como.",
+        "O adolescente quer ser ouvido e ter um espaço só dele.",
       ],
       ways: [
         { title: "Espaço próprio", text: "Um lugar em que o adolescente pode falar com liberdade e sigilo." },
         { title: "Autoafirmação saudável", text: "Fortalecer a identidade e a confiança para fazer escolhas." },
-        { title: "Orientação à família", text: "Ajudar pais e responsáveis a entender essa fase e a dialogar melhor." },
+        { title: "Busca de autonomia", text: "Apoiar o adolescente a construir independência e a fazer as próprias escolhas." },
       ],
       approach:
-        "Atendo adolescentes e acredito que o cuidado funciona melhor quando a família também é olhada. Minha formação em Pedagogia e em Orientação Familiar no Instituto Sedes me ajuda a trabalhar com os dois lados.",
+        "Atendo o adolescente diretamente, com sigilo e respeito à sua autonomia. Minha formação em Pedagogia e a experiência de mais de 20 anos me ajudam a compreender essa fase.",
       faq: [
         { q: "O que os pais ficam sabendo das sessões?", a: "O sigilo vale para o adolescente. Combinamos com ele e com a família o que pode ser compartilhado, sempre com cuidado." },
         { q: "Você atende crianças?", a: "Não. Atendo adolescentes, adultos, casais e pessoas na terceira idade." },
@@ -217,7 +218,7 @@ export const themes: Theme[] = [
       h1a: "Cada fase da vida",
       h1b: "tem as suas vantagens.",
       intro:
-        "Aposentadoria, perdas, mudanças no corpo e na rotina fazem parte da terceira idade. A terapia ajuda a cuidar da saúde emocional, manter os interesses e enxergar essa fase com mais leveza.",
+        "Aposentadoria, perdas, mudanças no corpo e na rotina fazem parte da terceira idade. A psicoterapia ajuda a cuidar da saúde emocional, manter os interesses e enxergar essa fase com mais leveza.",
       recognize: [
         "Você sente solidão, ou que perdeu o seu papel depois da aposentadoria.",
         "As mudanças no corpo e na rotina trazem medo ou tristeza.",
@@ -232,8 +233,8 @@ export const themes: Theme[] = [
       approach:
         "Atendo pessoas na terceira idade com respeito à singularidade de cada uma. Também recebo familiares que buscam orientação para acompanhar um pai, uma mãe ou um avô.",
       faq: [
-        { q: "Meu pai ou minha mãe não quer fazer terapia. O que fazer?", a: "Podemos começar com uma conversa com a família, para entender como se aproximar sem forçar. O desejo da pessoa é respeitado." },
-        { q: "A terapia online é difícil para idosos?", a: "Costuma ser simples. Com um celular ou computador e um pouco de apoio no início, a maioria se adapta bem." },
+        { q: "Meu pai ou minha mãe não quer fazer psicoterapia. O que fazer?", a: "Podemos começar com uma conversa com a família, para entender como se aproximar sem forçar. O desejo da pessoa é respeitado." },
+        { q: "A psicoterapia online é difícil para idosos?", a: "Costuma ser simples. Com um celular ou computador e um pouco de apoio no início, a maioria se adapta bem." },
       ],
     },
   },
@@ -249,7 +250,7 @@ export const themes: Theme[] = [
       h1a: "Longe de casa,",
       h1b: "você não precisa ficar sem escuta.",
       intro:
-        "Viver em outro país pode trazer liberdade, mas também saudade, solidão e dúvidas sobre quem somos. A terapia online, em português, é um espaço para elaborar essa experiência, de onde você estiver.",
+        "Viver em outro país pode trazer liberdade, mas também saudade, solidão e dúvidas sobre quem somos. A psicoterapia online, em português, é um espaço para elaborar essa experiência, de onde você estiver.",
       recognize: [
         "Sente saudade da família, da língua e dos costumes.",
         "A adaptação a outro país, cultura ou trabalho pesa mais do que o esperado.",
@@ -265,7 +266,7 @@ export const themes: Theme[] = [
         "Atendo brasileiros que vivem no exterior por videochamada, com a mesma escuta e o mesmo sigilo. Os horários são combinados pelo WhatsApp.",
       faq: [
         { q: "Você atende quem mora fora do Brasil?", a: "Sim. O atendimento é por videochamada, então é possível de onde você estiver. Combinamos os horários pelo WhatsApp." },
-        { q: "O atendimento é em português?", a: "Sim. A terapia acontece em português." },
+        { q: "O atendimento é em português?", a: "Sim. A psicoterapia acontece em português." },
       ],
     },
   },

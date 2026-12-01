@@ -28,7 +28,7 @@ export function WhatsAppButton({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const sizes = size === "lg" ? "min-h-[3.25rem] px-7 py-2.5 text-[1rem]" : "min-h-11 px-5 py-2 text-[.92rem]";
+  const sizes = size === "lg" ? "min-h-[3.5rem] px-8 py-2.5 text-[1.12rem]" : "min-h-12 px-5 py-2 text-[1.02rem]";
   return (
     <a
       href={waLink(waText(message))}

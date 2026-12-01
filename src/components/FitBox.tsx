@@ -1,8 +1,11 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
+// Abaixo disso a seção passa a rolar (fica maior que a tela) em vez de encolher a letra.
+const MIN_SCALE = 0.84;
+
 /**
  * Faz o conteúdo caber em 100svh no desktop (>=1024px e >=480px de altura).
- * Escala s = (altura da janela - paddings dos ancestrais) / altura natural (mín. .5, máx. 1)
+ * Escala s = (altura da janela - paddings dos ancestrais) / altura natural (mín. 0,84, máx. 1)
  * e encolhe a margem junto, para a seção continuar com 100svh sem vão.
  */
 export function FitBox({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -33,7 +36,7 @@ export function FitBox({ children, className = "" }: { children: ReactNode; clas
           const pt = sec ? parseFloat(getComputedStyle(sec).paddingTop) : 0;
           const bar = document.querySelector<HTMLElement>("header [data-bar]")?.offsetHeight ?? 0;
           const reserve = Math.max(0, bar + 8 - pt) * 2;
-          s = Math.max(0.5, Math.min(1, (window.innerHeight - chrome - reserve) / h));
+          s = Math.max(MIN_SCALE, Math.min(1, (window.innerHeight - chrome - reserve) / h));
           if (s < 0.995) {
             el.style.transformOrigin = "50% 50%";
             el.style.transform = `scale(${s})`;

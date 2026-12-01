@@ -21,7 +21,7 @@ export default function Privacy() {
           <p>O site usa fontes do Google Fonts e links para o WhatsApp e o Doctoralia. Ao clicar nesses links, você passa a seguir as políticas desses serviços.</p>
           <h2 className="!text-[1.7rem]">Seus direitos</h2>
           <p>Você pode pedir informações sobre os dados que eventualmente eu tenha recebido pelo WhatsApp, a correção ou a exclusão deles, a qualquer momento, pelo próprio WhatsApp.</p>
-          <p className="text-[.9rem] text-muted">Última atualização: novembro de 2026.</p>
+          <p className="t-small text-muted">Última atualização: novembro de 2026.</p>
         </div>
       </div>
     </section>

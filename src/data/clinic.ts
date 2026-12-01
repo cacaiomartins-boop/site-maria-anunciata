@@ -25,8 +25,8 @@ export const clinic = {
 
 export const WA_MESSAGES = {
   header: "gostaria de agendar uma conversa.",
-  geral: "gostaria de agendar um horário para terapia.",
-  online: "gostaria de saber como funciona a terapia online.",
+  geral: "gostaria de agendar um horário para psicoterapia.",
+  online: "gostaria de saber como funciona a psicoterapia online.",
   duvida: "tenho uma dúvida antes de agendar:",
   sobre: "gostaria de agendar minha primeira sessão.",
   processo: "gostaria de dar o primeiro passo e agendar uma conversa.",
@@ -60,8 +60,8 @@ export const about = {
   title: "Prazer, *eu sou a Maria Anunciata.*",
   paragraphs: [
     "Sou psicóloga, pedagoga e supervisora na área clínica. São mais de 20 anos acompanhando a saúde mental e emocional de adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que vivem no exterior.",
-    "Fiz aprimoramento no Instituto Sedes Sapientiae, com foco em Terapia de Casal e Orientação Familiar. Hoje dedico minha prática clínica à dependência emocional e ao acolhimento nas perdas.",
-    "Trabalhei muitos anos na educação, e isso me ensinou a olhar para a família inteira, não só para quem chega. Na terapia, o objetivo é sempre o mesmo: mais equilíbrio, autoconhecimento e autonomia.",
+    "Fiz aprimoramento no Instituto Sedes Sapientiae, com foco em Terapia de Casal e Orientação Familiar. Hoje dedico minha prática clínica à dependência emocional e ao acolhimento nas perdas (luto, divórcio, mudança de país, síndrome do ninho vazio).",
+    "Trabalhei muitos anos na educação, e isso me propicia ter um olhar para o indivíduo e o seu ambiente familiar, profissional e social.",
   ],
   facts: [
     { label: "Formação", value: "Psicologia e Pedagogia" },
@@ -82,17 +82,18 @@ export const approach = {
     { title: "Compreensão de padrões", text: "Juntos, identificamos conflitos internos e defesas emocionais que podem gerar sofrimento ou bloqueios hoje." },
     { title: "Ressignificação", text: "Ao entender a origem das emoções, é possível elaborar experiências difíceis e criar novas formas de lidar consigo e com o mundo." },
   ],
+  goal: "Na psicoterapia, o objetivo é contribuir para que a pessoa alcance autoconhecimento, autonomia, estabilidade emocional e faça escolhas que tragam sentido em sua caminhada.",
   momentsTitle: "Momentos da vida em que costuma ser indicada",
   moments: ["Início ou término de relacionamentos", "Mudanças nas fases do desenvolvimento", "Mudanças de carreira", "Mudanças de estado civil"],
 };
 
 export const how = {
-  title: "Terapia online, *onde você estiver.*",
-  text: "Atendo por videochamada, com escuta cuidadosa e sigilo. Basta um lugar reservado e fones de ouvido. O atendimento vale para todo o Brasil e também para brasileiros que moram no exterior.",
-  audience: "Adolescentes, adultos, casais e pessoas na terceira idade.",
+  title: "Psicoterapia online, *onde você estiver.*",
+  text: "Atendo por videochamada, com escuta cuidadosa e sigilo. Basta um lugar reservado e fones de ouvido.",
+  audience: "Para adolescentes, adultos, casais e pessoas na terceira idade, no Brasil e no exterior.",
   steps: [
     { title: "Uma mensagem", text: "Você chama no WhatsApp e combinamos o dia e o horário." },
-    { title: "A primeira conversa", text: "Sem pressa e sem julgamentos. Você conta o que está vivendo e vê se faz sentido seguir comigo." },
+    { title: "Primeira entrevista gratuita", text: "Uma conversa de 30 minutos, com acolhimento, sem pressa e sem julgamentos. Você conta o que está vivendo, tira dúvidas e vê se faz sentido seguir comigo." },
     { title: "Sessões regulares", text: "Por videochamada, em horário combinado, no ritmo que fizer sentido para o seu momento." },
   ],
   note: "Você decide, a cada passo, se e como quer seguir.",
@@ -107,17 +108,17 @@ export const reviews = [
 export const reviewsNote = "Trechos de opiniões verificadas no Doctoralia. Para preservar o sigilo, mostro apenas as iniciais.";
 
 export const faq = [
-  { q: "Como é a primeira sessão?", a: "É uma conversa sem pressa. Você conta o que está vivendo, eu escuto e explico como posso ajudar. Ao final, você decide se quer seguir comigo." },
-  { q: "A terapia online funciona de verdade?", a: "Sim. Com um lugar reservado, boa conexão e fones de ouvido, a escuta e o vínculo se constroem pela tela. Muitas pessoas preferem pela praticidade." },
+  { q: "Como é a primeira entrevista?", a: "É uma conversa gratuita de 30 minutos, sem pressa, para você tirar dúvidas e me conhecer. Você conta o que está vivendo, eu escuto e explico como posso ajudar. Ao final, você decide se quer seguir comigo." },
+  { q: "A psicoterapia online funciona de verdade?", a: "Sim. Com um lugar reservado, boa conexão e fones de ouvido, a escuta e o vínculo se constroem pela tela. Muitas pessoas preferem pela praticidade." },
   { q: "Meus assuntos ficam em sigilo?", a: "Sim. O sigilo é um princípio do Código de Ética do Psicólogo e vale para todas as sessões e para qualquer idade." },
-  { q: "Como agendo e quanto custa?", a: "O agendamento é feito pelo WhatsApp, onde também informo os valores, de forma reservada. Emito recibo para você pedir reembolso ao seu plano de saúde, se ele permitir." },
-  { q: "Quem você atende?", a: "Adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que moram no exterior. No trabalho com adolescentes, também oriento a família. Não atendo crianças." },
+  { q: "Como agendo e quanto custa?", a: "O agendamento é feito pelo WhatsApp. A primeira entrevista, de 30 minutos, é gratuita. Os valores das sessões eu informo por lá, de forma reservada. Emito recibo para você pedir reembolso ao seu plano de saúde, se ele permitir." },
+  { q: "Quem você atende?", a: "Adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que moram no exterior. Também faço supervisão clínica para estudantes e recém-formados em Psicologia. Não atendo crianças." },
   { q: "Preciso estar em crise para começar?", a: "Não. Muita gente começa por querer se conhecer melhor, melhorar uma relação ou fazer escolhas com mais segurança." },
 ];
 
 export const contact = {
   title: "Dar o primeiro passo *pode ser só uma mensagem.*",
-  text: "Conte em poucas palavras o que você procura. Respondo pelo WhatsApp, com calma e discrição.",
+  text: "Conte em poucas palavras o que você procura. Respondo pelo WhatsApp, com calma e discrição. A primeira entrevista é gratuita e dura 30 minutos.",
   hoursLine: "Atendimento online · horários combinados pelo WhatsApp", // TODO horários
 };
 

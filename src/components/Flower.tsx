@@ -36,13 +36,40 @@ export function Psi({ className = "" }: { className?: string }) {
   );
 }
 
+// Brilhinho de 4 pontas (enfeite). Pisca devagar; sem animação com "reduzir movimento".
+export function Sparkle({ className = "", delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <svg className={`twinkle ${className}`} style={delay ? { animationDelay: `${delay}s` } : undefined} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z" />
+    </svg>
+  );
+}
+
+// Grupo de brilhinhos para os cantos das seções.
+export function Sparkles({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none absolute z-[1] ${className}`}>
+      <Sparkle className="absolute left-0 top-3 size-7 text-sun" />
+      <Sparkle className="absolute left-9 top-0 size-4 text-blue" delay={1.2} />
+      <Sparkle className="absolute left-14 top-9 size-5 text-sun" delay={2.1} />
+    </div>
+  );
+}
+
+// Ψ grande e discreto, atrás do conteúdo.
+export function PsiWatermark({ className = "" }: { className?: string }) {
+  return <Psi className={`pointer-events-none absolute z-0 text-blue/[0.07] ${className}`} />;
+}
+
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <Psi className="size-10 text-blue" />
+    <span className={`inline-flex items-center gap-3.5 ${className}`}>
+      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-blue shadow-soft ring-1 ring-blue/15">
+        <Psi className="size-[2.5rem]" />
+      </span>
       <span className="flex flex-col leading-none">
         <span className="whitespace-nowrap font-display text-[1rem] font-medium uppercase tracking-[0.2em] sm:text-[1.08rem]">Maria Anunciata</span>
-        <span className="mt-1.5 text-[0.6rem] font-medium uppercase tracking-[0.42em] text-muted">Psicóloga</span>
+        <span className="mt-1.5 text-[0.7rem] font-medium uppercase tracking-[0.42em] text-muted">Psicóloga</span>
       </span>
     </span>
   );
