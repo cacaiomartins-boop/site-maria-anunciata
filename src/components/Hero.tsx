@@ -16,7 +16,7 @@ export function Hero() {
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
             <Reveal className="min-w-0">
               <Eyebrow>{hero.eyebrow}</Eyebrow>
-              <h1 className="mt-5 max-w-[14ch] text-[clamp(2.3rem,6vw,3rem)] leading-[1.14] sm:max-w-[16ch] lg:max-w-[17ch] lg:text-[clamp(2.1rem,min(4vw,6.2svh),3.7rem)]">{rich(hero.title)}</h1>
+              <h1 className="mt-5 max-w-[14ch] text-[clamp(2.3rem,6vw,3rem)] leading-[1.14] sm:max-w-[16ch] lg:max-w-none lg:text-[clamp(2.1rem,min(3.5vw,5.6svh),3.3rem)]">{rich(hero.title)}</h1>
               <p className="t-lead mt-6 max-w-[36rem] text-ink/90">{hero.subtitle}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <WhatsAppButton size="lg" message="geral">
