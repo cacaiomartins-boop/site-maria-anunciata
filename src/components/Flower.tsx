@@ -1,4 +1,7 @@
-// Marca: uma flor de 6 pétalas em traço fino (uma só cor, herda a cor do texto).
+import { useId } from "react";
+import { EMBLEM_DOTS, EMBLEM_GRADIENT, EMBLEM_PATHS, EMBLEM_PSI_D, EMBLEM_VIEWBOX } from "./emblem-art";
+
+// Flor de 6 pétalas em traço fino (uma só cor, herda a cor do texto).
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 function petal(a: [number, number], b: [number, number], w: number) {
@@ -26,12 +29,25 @@ export function Flower({ className = "", strokeWidth = 14 }: { className?: strin
   );
 }
 
-// Símbolo da psicologia (Ψ) dentro de um anel, como no cartão dela.
-export function Psi({ className = "" }: { className?: string }) {
+// Símbolo do site: cabeça de perfil em pontos com o Ψ no meio (arte enviada pela cliente, redesenhada em vetor).
+// Mesmo desenho do favicon.svg e dos ícones PNG.
+export function Emblem({ className = "" }: { className?: string }) {
+  const gid = useId();
   return (
-    <svg className={className} viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <circle cx="50" cy="50" r="42" strokeWidth="3.5" />
-      <path d="M30 26V46C30 59 39 65 50 65C61 65 70 59 70 46V26M50 20V80" strokeWidth="6" />
+    <svg className={className} viewBox={EMBLEM_VIEWBOX} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="226">
+          {EMBLEM_GRADIENT.map(([o, c]) => (
+            <stop key={o} offset={o} stopColor={c} />
+          ))}
+        </linearGradient>
+      </defs>
+      {EMBLEM_PATHS.map((p) => (
+        <path key={p.d.slice(0, 24)} d={p.d} fill={p.fill.replace("#GRAD", `#${gid}`)} fillRule="evenodd" />
+      ))}
+      {EMBLEM_DOTS.map(([cx, cy, r, fill]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={fill} />
+      ))}
     </svg>
   );
 }
@@ -56,16 +72,20 @@ export function Sparkles({ className = "" }: { className?: string }) {
   );
 }
 
-// Ψ grande e discreto, atrás do conteúdo.
+// Símbolo grande e discreto, atrás do conteúdo.
 export function PsiWatermark({ className = "" }: { className?: string }) {
-  return <Psi className={`pointer-events-none absolute z-0 text-blue/[0.07] ${className}`} />;
+  return (
+    <svg className={`pointer-events-none absolute z-0 text-blue/[0.07] ${className}`} viewBox="125 62 100 100" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={EMBLEM_PSI_D} fillRule="evenodd" />
+    </svg>
+  );
 }
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-3.5 ${className}`}>
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-blue shadow-soft ring-1 ring-blue/15">
-        <Psi className="size-[2.5rem]" />
+        <Emblem className="size-[2.35rem]" />
       </span>
       <span className="flex flex-col leading-none">
         <span className="whitespace-nowrap font-display text-[1rem] font-medium uppercase tracking-[0.2em] sm:text-[1.08rem]">Maria Anunciata</span>

@@ -1,5 +1,4 @@
 import { createElement, Fragment, type ElementType, type ReactNode } from "react";
-import { Psi } from "./Flower";
 
 /** "texto *destaque* texto" -> destaque em <em>. */
 export function rich(text: string): ReactNode {
@@ -14,7 +13,6 @@ export function Reveal({ children, className = "", as = "div", delay = 0 }: { ch
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <p className={`eyebrow flex items-center gap-2.5 ${className}`}>
-      <Psi className="size-6 shrink-0 text-blue" />
       <span>{children}</span>
     </p>
   );

@@ -43,8 +43,8 @@ export function waText(key: keyof typeof WA_MESSAGES | string): string {
 
 export const nav = [
   { label: "Sobre", href: "#sobre" },
-  { label: "Abordagem", href: "#abordagem" },
   { label: "Como posso ajudar", href: "#como-ajudo" },
+  { label: "Abordagem", href: "#abordagem" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Dúvidas", href: "#duvidas" },
 ];

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Emblem } from "./Flower";
 
-// Abertura curta: o símbolo Ψ se desenha e o nome aparece. Só uma vez por visita, e não roda com "reduzir movimento".
+// Abertura curta: o símbolo aparece e o nome entra em seguida. Só uma vez por visita, e não roda com "reduzir movimento".
 const KEY = "intro-vista";
 
 export function Intro() {
@@ -32,10 +33,7 @@ export function Intro() {
   return (
     <div className={`intro ${phase === "out" ? "intro-out" : ""}`} onClick={() => setPhase("out")} aria-hidden="true">
       <div className="intro-inner">
-        <svg viewBox="0 0 100 100" className="intro-mark" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="50" cy="50" r="42" strokeWidth="2.6" pathLength="1" className="intro-draw" />
-          <path d="M30 26V46C30 59 39 65 50 65C61 65 70 59 70 46V26M50 20V80" strokeWidth="4.5" pathLength="1" className="intro-draw intro-draw-2" />
-        </svg>
+        <Emblem className="intro-mark" />
         <p className="intro-name">Maria Anunciata</p>
         <p className="intro-role">Psicóloga</p>
       </div>

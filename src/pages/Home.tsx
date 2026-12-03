@@ -9,8 +9,8 @@ export default function Home() {
       <Seo page={homeSeo} />
       <Hero />
       <About />
-      <Approach />
       <Themes />
+      <Approach />
       <How />
       <Reviews />
       <Faq />

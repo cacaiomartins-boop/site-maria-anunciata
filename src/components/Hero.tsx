@@ -3,7 +3,7 @@ import { Eyebrow, Reveal, rich } from "./ui";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { SectionLink } from "./Header";
 import { FitBox } from "./FitBox";
-import { Flower, Psi, PsiWatermark, Sparkle, Sparkles } from "./Flower";
+import { Emblem, Flower, PsiWatermark, Sparkle, Sparkles } from "./Flower";
 
 export function Hero() {
   return (
@@ -41,7 +41,7 @@ export function Hero() {
                 <div aria-hidden="true" className="absolute -right-4 -top-5 size-[72%] rounded-full bg-blue-soft sm:-right-8" />
                 <div aria-hidden="true" className="float-slow absolute -left-3 bottom-[14%] size-12 rounded-full bg-sun sm:-left-7 sm:size-16" />
                 <div aria-hidden="true" className="float-slow absolute -left-2 top-[12%] z-20 grid size-[4.5rem] place-items-center rounded-full bg-white text-blue shadow-soft ring-1 ring-blue/15 [animation-delay:-2s] sm:-left-8 sm:size-24">
-                  <Psi className="size-[3.6rem] sm:size-[5rem]" />
+                  <Emblem className="size-[3.3rem] sm:size-[4.6rem]" />
                 </div>
                 <Sparkle className="absolute -top-8 left-[38%] z-20 size-8 text-sun" />
                 <Sparkle className="absolute -right-6 top-[44%] z-20 size-6 text-blue" delay={1.4} />
@@ -49,7 +49,7 @@ export function Hero() {
                 <div aria-hidden="true" className="float-slow absolute -bottom-5 -right-3 z-20 grid size-[5.5rem] place-items-center rounded-full bg-white shadow-soft [animation-delay:-4s] sm:-right-7 sm:size-24">
                   <Flower className="w-14 text-accent sm:w-16" strokeWidth={13} />
                 </div>
-                <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-t-[50cqw] rounded-b-[1.75rem] bg-blush shadow-soft">
+                <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-t-[50cqw] rounded-b-[1.75rem] bg-blue-soft shadow-soft">
                   <img src={clinic.photo} alt={clinic.photoAlt} width={320} height={320} fetchPriority="high" className="h-full w-full object-cover" style={{ objectPosition: "50% 22%" }} />
                 </div>
               </div>

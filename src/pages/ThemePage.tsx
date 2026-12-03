@@ -111,7 +111,7 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
         </div>
       </section>
 
-      <section className="fit-section bg-blush/60">
+      <section className="fit-section bg-blue-soft/70">
         <div className="container-site w-full">
           <FitBox>
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">

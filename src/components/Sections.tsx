@@ -143,7 +143,7 @@ export function Themes() {
 /* ---------- Como funciona ---------- */
 export function How() {
   return (
-    <section id="como-funciona" className="fit-section bg-blush">
+    <section id="como-funciona" className="fit-section bg-blue-soft/70">
       <PsiWatermark className="-left-28 -top-20 size-[28rem] !text-blue/[0.08]" />
       <Sparkles className="bottom-[10%] left-[44%] hidden lg:block" />
       <div className="container-site w-full">
@@ -269,7 +269,7 @@ export function Faq() {
 /* ---------- Contato ---------- */
 export function Contact() {
   return (
-    <section id="contato" className="fit-section bg-blush text-center">
+    <section id="contato" className="fit-section bg-blue-soft/70 text-center">
       <PsiWatermark className="left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 !text-blue/[0.05]" />
       <Sparkles className="left-[12%] top-[18%] hidden lg:block" />
       <Sparkles className="bottom-[16%] right-[12%] hidden lg:block" />
