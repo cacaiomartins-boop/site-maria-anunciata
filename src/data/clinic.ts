@@ -14,8 +14,8 @@ export const clinic = {
   whatsapp: "11967154499",
   // TODO: e-mail (opcional)
   email: "",
-  // TODO: domínio definitivo (ex.: https://www.marianunciata.com.br). Vazio = sem canonical.
-  siteUrl: "",
+  // Domínio principal (versão preferida, com www). Sem barra no final.
+  siteUrl: "https://www.mariaanunciatapsi.com.br",
   doctoralia: "https://www.doctoralia.com.br/maria-anunciata-caporrino-ribeiro-de-barros/psicologo/sao-paulo",
 
   rating: { value: "5,0", count: 7, label: "avaliações verificadas no Doctoralia" },

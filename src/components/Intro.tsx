@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 const KEY = "intro-vista";
 
 export function Intro() {
-  const [phase, setPhase] = useState<"off" | "on" | "out">(() => (document.documentElement.classList.contains("intro-on") ? "on" : "off"));
+  const [phase, setPhase] = useState<"off" | "on" | "out">(() => (typeof document !== "undefined" && document.documentElement.classList.contains("intro-on") ? "on" : "off"));
 
   useEffect(() => {
     if (phase === "off") return;

@@ -1,7 +1,8 @@
+import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { themeBySlug, themes } from "../data/themes";
-import { clinic } from "../data/clinic";
+import { themeSeo } from "../data/seo";
 import { Seo } from "../components/Seo";
 import { Eyebrow, Reveal, rich } from "../components/ui";
 import { FitBox } from "../components/FitBox";
@@ -20,17 +21,13 @@ export default function ThemePage() {
 
 function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeBySlug>> }) {
   const p = theme.page;
+  const seo = useMemo(() => themeSeo(theme), [theme]);
   const others = themes.filter((t) => t.slug !== theme.slug);
   const msg = theme.waMsg ?? `me identifiquei com o tema ${theme.label}. Gostaria de agendar um horário.`;
 
   return (
     <>
-      <Seo
-        title={`${theme.seoTitle ?? `Psicoterapia para ${theme.label.toLowerCase()} online`} · ${clinic.name}`}
-        description={`${theme.summary} Com ${clinic.name}, psicóloga (${clinic.registry}), online.`}
-        path={`/terapia/${theme.slug}`}
-        faqItems={p.faq}
-      />
+      <Seo page={seo} />
 
       <section className="relative flex min-h-[100svh] flex-col justify-center overflow-clip pb-16 pt-28 lg:pt-[clamp(4.5rem,11svh,6rem)] lg:pb-4">
         <PsiWatermark className="-right-20 top-20 size-[34rem] max-lg:hidden" />

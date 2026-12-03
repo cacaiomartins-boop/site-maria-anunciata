@@ -94,12 +94,6 @@
     .t-h3 { font-size: clamp(1.35rem, 3.3svh, 1.75rem); }
   }
 
-  /* Seção sobre fundo azul */
-  .on-blue { background: var(--color-blue); color: #fff; }
-  .on-blue h2 { color: #fff; }
-  .on-blue .h2-section em { color: var(--color-sun); }
-  .on-blue .eyebrow { color: var(--color-sun); }
-
   .u-link {
     position: relative;
     display: inline-flex;

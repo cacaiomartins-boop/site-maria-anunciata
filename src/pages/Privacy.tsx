@@ -1,10 +1,11 @@
 import { Seo } from "../components/Seo";
 import { clinic } from "../data/clinic";
+import { privacySeo } from "../data/seo";
 
 export default function Privacy() {
   return (
     <section className="pb-24 pt-36 sm:pt-44">
-      <Seo title={`Política de privacidade · ${clinic.name}`} description="Como este site trata os seus dados, conforme a LGPD." path="/privacidade" />
+      <Seo page={privacySeo} />
       <div className="container-site max-w-3xl">
         <h1 className="text-[clamp(2.2rem,6vw,3.6rem)]">
           Política de <em>privacidade</em>

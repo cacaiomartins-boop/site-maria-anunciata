@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { Seo } from "../components/Seo";
+import { notFoundSeo } from "../data/seo";
 import { Flower } from "../components/Flower";
 
 export default function NotFound() {
   return (
     <section className="grid min-h-[100svh] place-items-center px-6 pt-24 text-center">
-      <Seo title="Página não encontrada · Maria Anunciata Caporrino" description="Esta página não existe. Volte ao início do site." />
+      <Seo page={notFoundSeo} />
       <div>
         <Flower className="mx-auto w-16 text-accent" strokeWidth={16} />
         <h1 className="mt-6 text-[clamp(2.2rem,6vw,3.6rem)]">

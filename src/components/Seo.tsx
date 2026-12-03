@@ -1,78 +1,70 @@
 import { useEffect } from "react";
-import { clinic, faq } from "../data/clinic";
+import { absUrl, jsonLd, type PageSeo } from "../data/seo";
 
-type Props = { title: string; description: string; path?: string; faqItems?: { q: string; a: string }[]; home?: boolean };
-
-function setMeta(sel: string, attr: string, value: string, create: () => HTMLElement) {
+// No navegador, mantém o <head> em dia quando o visitante troca de página sem recarregar.
+// O HTML estático de cada página já sai com estas mesmas tags (scripts/prerender.mjs).
+function setTag(sel: string, create: () => HTMLElement, set: (el: HTMLElement) => void) {
   let el = document.head.querySelector<HTMLElement>(sel);
   if (!el) {
     el = create();
     document.head.appendChild(el);
   }
-  el.setAttribute(attr, value);
+  set(el);
 }
-const meta = (name: string, content: string) =>
-  setMeta(`meta[name="${name}"]`, "content", content, () => {
-    const m = document.createElement("meta");
-    m.setAttribute("name", name);
-    return m;
-  });
-const og = (prop: string, content: string) =>
-  setMeta(`meta[property="${prop}"]`, "content", content, () => {
-    const m = document.createElement("meta");
-    m.setAttribute("property", prop);
-    return m;
-  });
+const meta = (attr: "name" | "property", key: string, content: string) =>
+  setTag(
+    `meta[${attr}="${key}"]`,
+    () => {
+      const m = document.createElement("meta");
+      m.setAttribute(attr, key);
+      return m;
+    },
+    (el) => el.setAttribute("content", content),
+  );
 
-export function Seo({ title, description, path = "/", faqItems, home }: Props) {
+export function Seo({ page }: { page: PageSeo }) {
   useEffect(() => {
-    document.title = title;
-    meta("description", description);
-    og("og:title", title);
-    og("og:description", description);
-    const url = clinic.siteUrl ? clinic.siteUrl.replace(/\/$/, "") + path : "";
-    let canon = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (url) {
-      if (!canon) {
-        canon = document.createElement("link");
-        canon.rel = "canonical";
-        document.head.appendChild(canon);
-      }
-      canon.href = url;
-      og("og:url", url);
-    } else canon?.remove();
+    document.title = page.title;
+    meta("name", "description", page.description);
+    meta("name", "robots", page.noindex ? "noindex, follow" : "index, follow");
+    meta("property", "og:title", page.title);
+    meta("property", "og:description", page.description);
+    meta("name", "twitter:title", page.title);
+    meta("name", "twitter:description", page.description);
 
-    const graph: unknown[] = [];
-    if (home) {
-      graph.push({
-        "@type": ["Psychologist", "ProfessionalService"],
-        name: `${clinic.name} · Psicóloga`,
-        description,
-        ...(clinic.siteUrl ? { url: clinic.siteUrl } : {}),
-        image: clinic.siteUrl ? clinic.siteUrl + clinic.photo : undefined,
-        areaServed: [{ "@type": "Country", name: "Brasil" }],
-        availableLanguage: "pt-BR",
-        sameAs: [clinic.doctoralia],
-        knowsAbout: ["Psicoterapia psicodinâmica", "Supervisão clínica", "Terapia de casal", "Dependência emocional", "Luto", "Ansiedade", "Terceira idade", "Adolescentes"],
-      });
+    const canon = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (page.noindex) {
+      canon?.remove();
+      document.head.querySelector('meta[property="og:url"]')?.remove();
+    } else {
+      setTag(
+        'link[rel="canonical"]',
+        () => {
+          const l = document.createElement("link");
+          l.rel = "canonical";
+          return l;
+        },
+        (el) => el.setAttribute("href", absUrl(page.path)),
+      );
+      meta("property", "og:url", absUrl(page.path));
     }
-    const items = faqItems ?? (home ? faq : undefined);
-    if (items?.length) {
-      graph.push({
-        "@type": "FAQPage",
-        mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      });
-    }
-    let s = document.getElementById("ld-json") as HTMLScriptElement | null;
-    if (graph.length) {
-      if (!s) {
-        s = document.createElement("script");
-        s.id = "ld-json";
-        s.type = "application/ld+json";
-        document.head.appendChild(s);
-      }
-      s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+
+    const ld = jsonLd(page);
+    const s = document.getElementById("ld-json");
+    if (ld) {
+      setTag(
+        "#ld-json",
+        () => {
+          const el = document.createElement("script");
+          el.id = "ld-json";
+          el.setAttribute("type", "application/ld+json");
+          return el;
+        },
+        (el) => {
+          el.textContent = ld;
+        },
+      );
     } else s?.remove();
-  }, [title, description, path, faqItems, home]);
+  }, [page]);
   return null;
 }

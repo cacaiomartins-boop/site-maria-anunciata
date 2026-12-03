@@ -5,7 +5,8 @@ export type Theme = {
   group: "tema" | "publico";
   label: string;
   summary: string;
-  seoTitle?: string; // título do Google (padrão: "Psicoterapia para <tema> online")
+  seoTitle: string; // parte do título do Google (até ~42 caracteres; o nome vai depois, em seo.ts)
+  seoDescription: string; // descrição do Google (até ~155 caracteres)
   eyebrow?: string; // rótulo acima do título da página (padrão: "Psicoterapia · <tema>")
   waMsg?: string; // mensagem do WhatsApp (padrão: "me identifiquei com o tema ...")
   page: {
@@ -26,6 +27,8 @@ export const themes: Theme[] = [
     group: "tema",
     label: "Dependência emocional e vínculos",
     summary: "Falhas de vínculo na infância, conflitos que se repetem, dificuldade de estabelecer limites, medo de intimidade ou de abandono, baixa autoestima, insegurança, autocrítica excessiva e marcas de experiências difíceis.",
+    seoTitle: "Dependência emocional: terapia online",
+    seoDescription: "Psicoterapia online para dependência emocional, medo de abandono e conflitos que se repetem nos vínculos. Maria Anunciata, psicóloga (CRP 06/88169).",
     page: {
       h1a: "Amar não precisa doer",
       h1b: "nem fazer você se perder.",
@@ -57,6 +60,8 @@ export const themes: Theme[] = [
     group: "tema",
     label: "Luto e perdas",
     summary: "Não só a morte de alguém, como também o fim de uma relação, o divórcio, mudanças de carreira ou de estado civil e as fases do desenvolvimento da vida.",
+    seoTitle: "Luto e perdas: psicóloga online",
+    seoDescription: "Acolhimento no luto e nas perdas: morte, fim de relação, divórcio e outras mudanças. Psicoterapia online com Maria Anunciata, psicóloga (CRP 06/88169).",
     page: {
       h1a: "Toda perda merece cuidado,",
       h1b: "não só a de quem morreu.",
@@ -88,6 +93,8 @@ export const themes: Theme[] = [
     group: "tema",
     label: "Ansiedade, angústia e pânico",
     summary: "Preocupação constante, angústia, medos e sensação de vazio, em transtornos de ansiedade e na síndrome do pânico. Entender o que está por trás e lidar com mais clareza.",
+    seoTitle: "Ansiedade e pânico: terapia online",
+    seoDescription: "Psicoterapia online para ansiedade, angústia, síndrome do pânico e fobias, para entender o que está por trás. Maria Anunciata, psicóloga (CRP 06/88169).",
     page: {
       h1a: "Dá para viver",
       h1b: "com a mente mais leve.",
@@ -118,6 +125,8 @@ export const themes: Theme[] = [
     group: "tema",
     label: "Tristeza, estresse e depressão",
     summary: "Tristeza persistente, desânimo, estresse, depressão e distúrbios alimentares.",
+    seoTitle: "Depressão e estresse: terapia online",
+    seoDescription: "Psicoterapia online para tristeza persistente, estresse, depressão e distúrbios alimentares. Com Maria Anunciata, psicóloga (CRP 06/88169).",
     page: {
       h1a: "Você pode ser cuidado",
       h1b: "mesmo quando se acostumou a cuidar.",
@@ -151,6 +160,7 @@ export const themes: Theme[] = [
     label: "Adolescentes",
     summary: "Identidade, conflitos com a família, escolhas e busca de autonomia.",
     seoTitle: "Psicóloga para adolescentes online",
+    seoDescription: "Psicóloga para adolescentes, online: identidade, conflitos com a família e busca de autonomia, com sigilo. Maria Anunciata (CRP 06/88169).",
     eyebrow: "Psicoterapia · Adolescentes",
     page: {
       h1a: "Crescer é difícil,",
@@ -182,6 +192,7 @@ export const themes: Theme[] = [
     label: "Terapia de casal",
     summary: "Orientação para casais e famílias, com aprimoramento no Instituto Sedes. Dialogar de novo e construir acordos.",
     seoTitle: "Terapia de casal online",
+    seoDescription: "Terapia de casal online para dialogar de novo e construir acordos, com aprimoramento no Instituto Sedes. Maria Anunciata, psicóloga (CRP 06/88169).",
     eyebrow: "Psicoterapia · Casais",
     page: {
       h1a: "Dois jeitos de ser",
@@ -213,6 +224,7 @@ export const themes: Theme[] = [
     label: "Terceira idade",
     summary: "Escuta para quem está envelhecendo e para as famílias. Saúde emocional, convívio e sentido.",
     seoTitle: "Psicóloga para a terceira idade online",
+    seoDescription: "Psicóloga para a terceira idade, online: saúde emocional, convívio e sentido, com apoio às famílias. Maria Anunciata (CRP 06/88169).",
     eyebrow: "Psicoterapia · Terceira idade",
     page: {
       h1a: "Cada fase da vida",
@@ -243,7 +255,8 @@ export const themes: Theme[] = [
     group: "publico",
     label: "Brasileiros no exterior",
     summary: "Atendimento online em português para quem vive fora do Brasil: adaptação, saudade e escolhas em outro país.",
-    seoTitle: "Psicóloga online para brasileiros no exterior",
+    seoTitle: "Psicóloga para brasileiros no exterior",
+    seoDescription: "Psicóloga online, em português, para brasileiros no exterior: adaptação, saudade e escolhas em outro país. Maria Anunciata (CRP 06/88169).",
     eyebrow: "Psicoterapia · Brasileiros no exterior",
     waMsg: "sou brasileiro(a) e moro fora do Brasil. Gostaria de saber como funciona o atendimento.",
     page: {
@@ -275,7 +288,8 @@ export const themes: Theme[] = [
     group: "publico",
     label: "Supervisão clínica",
     summary: "Para estudantes de Psicologia e recém-formados: suporte teórico e técnico na abordagem psicodinâmica.",
-    seoTitle: "Supervisão clínica psicodinâmica para estudantes e recém-formados",
+    seoTitle: "Supervisão clínica psicodinâmica",
+    seoDescription: "Supervisão clínica psicodinâmica para estudantes de Psicologia e recém-formados, com Maria Anunciata, psicóloga (CRP 06/88169).",
     eyebrow: "Supervisão clínica",
     waMsg: "gostaria de saber mais sobre a supervisão clínica.",
     page: {
