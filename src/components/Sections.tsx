@@ -19,7 +19,10 @@ export function About() {
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <Eyebrow>Sobre</Eyebrow>
-              <h2 className="h2-section max-w-[14ch]">{rich(about.title)}</h2>
+              <div className="flex items-center gap-5">
+                <h2 className="h2-section max-w-[14ch]">{rich(about.title)}</h2>
+                <img src="/img/simbolo-psicologia.png" alt="" width={334} height={391} loading="lazy" className="h-[4.5rem] w-auto shrink-0 sm:h-24" />
+              </div>
               <p className="t-small mt-6 text-muted">
                 {clinic.registry} ·{" "}
                 <a href={clinic.registryLink} target="_blank" rel="noopener noreferrer" className="u-link text-accent">

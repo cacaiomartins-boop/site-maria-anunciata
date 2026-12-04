@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { clinic, footer, nav } from "../data/clinic";
 import { Wordmark } from "./Flower";
 import { SectionLink } from "./Header";
+import { DoctoraliaWidget } from "./DoctoraliaWidget";
 
 export function Footer() {
   return (
@@ -49,6 +50,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        <DoctoraliaWidget className="t-small mt-10 max-w-[26rem] text-ink/80 hover:text-accent" />
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 t-small text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.emergency}</p>
           <p className="flex flex-wrap gap-x-5">
