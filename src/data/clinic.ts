@@ -57,7 +57,7 @@ export const hero = {
 };
 
 export const about = {
-  title: "Prazer, *eu sou a Maria Anunciata.*",
+  title: "Prazer, *sou Maria Anunciata.*",
   paragraphs: [
     "Sou psicóloga, pedagoga e supervisora na área clínica. São mais de 20 anos acompanhando a saúde mental e emocional de adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que vivem no exterior.",
     "Fiz aprimoramento no Instituto Sedes Sapientiae, com foco em Terapia de Casal e Orientação Familiar. Hoje dedico minha prática clínica à dependência emocional e ao acolhimento nas perdas (luto, divórcio, mudança de país, síndrome do ninho vazio).",
