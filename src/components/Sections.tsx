@@ -54,7 +54,6 @@ export function About() {
 export function Approach() {
   return (
     <section id="abordagem" className="fit-section">
-      <PsiWatermark className="-right-24 -top-24 size-[30rem]" />
       <Sparkles className="bottom-[8%] left-[4%] hidden lg:block" />
       <div className="container-site w-full">
         <FitBox>
