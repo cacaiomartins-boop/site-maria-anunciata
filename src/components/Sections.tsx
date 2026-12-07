@@ -12,16 +12,16 @@ import { WhatsAppButton } from "./WhatsAppButton";
 export function About() {
   return (
     <section id="sobre" className="fit-section bg-ivory">
-      <PsiWatermark className="-bottom-28 -left-24 size-[28rem]" />
+      <PsiWatermark className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[30rem]" />
       <Sparkles className="right-[6%] top-[12%] hidden lg:block" />
       <div className="container-site w-full">
         <FitBox>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-5">
               <Eyebrow>Sobre</Eyebrow>
-              <div className="flex items-center gap-5">
+              <div className="relative">
                 <h2 className="h2-section max-w-[14ch]">{rich(about.title)}</h2>
-                <img src="/img/simbolo-psicologia.png" alt="" width={334} height={391} loading="lazy" className="h-[4.5rem] w-auto shrink-0 sm:h-24" />
+                <img src="/img/simbolo-psicologia.png" alt="" width={334} height={391} loading="lazy" className="absolute -top-14 right-0 h-[4.5rem] w-auto sm:h-24" />
               </div>
               <p className="t-small mt-6 text-muted">
                 {clinic.registry} ·{" "}
@@ -63,7 +63,10 @@ export function Approach() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-6">
               <Eyebrow>Abordagem</Eyebrow>
-              <h2 className="h2-section">{rich(approach.title)}</h2>
+              <div className="flex items-center gap-5">
+                <h2 className="h2-section">{rich(approach.title)}</h2>
+                <img src="/img/simbolo-sementes.svg" alt="" width={224} height={220} loading="lazy" className="-my-3 h-24 w-auto shrink-0 sm:h-32" />
+              </div>
               <div className="t-body mt-6 space-y-4">
                 {approach.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
@@ -124,7 +127,7 @@ function ThemeList({ title, items }: { title: string; items: Theme[] }) {
 export function Themes() {
   return (
     <section id="como-ajudo" className="fit-section bg-blue-soft/70">
-      <PsiWatermark className="-bottom-32 -right-24 size-[30rem]" />
+      <PsiWatermark className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[32rem]" />
       <Sparkles className="right-[8%] top-[9%] hidden lg:block" />
       <div className="container-site w-full">
         <FitBox>
@@ -146,7 +149,7 @@ export function Themes() {
 export function How() {
   return (
     <section id="como-funciona" className="fit-section bg-blue-soft/70">
-      <PsiWatermark className="-left-28 -top-20 size-[28rem] !text-blue/[0.08]" />
+      <PsiWatermark className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[30rem]" />
       <Sparkles className="bottom-[10%] left-[44%] hidden lg:block" />
       <div className="container-site w-full">
         <FitBox>
@@ -188,9 +191,12 @@ export function Reviews() {
       <div className="container-site w-full">
         <FitBox>
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[34rem]">
-              <Eyebrow>Acolhimento</Eyebrow>
-              <h2 className="h2-section">{rich("Nas palavras de quem *já passou por aqui.*")}</h2>
+            <div className="flex items-center gap-5">
+              <div className="max-w-[34rem]">
+                <Eyebrow>Acolhimento</Eyebrow>
+                <h2 className="h2-section">{rich("Nas palavras de quem *já passou por aqui.*")}</h2>
+              </div>
+              <img src="/img/simbolo-acolhimento.svg" alt="" width={200} height={180} loading="lazy" className="-my-3 h-20 w-auto shrink-0 sm:h-28" />
             </div>
             <a href={clinic.doctoralia} target="_blank" rel="noopener noreferrer" className="u-link t-small text-muted">
               <span className="font-display text-[1.6rem] font-semibold text-ink">{clinic.rating.value}</span> {clinic.rating.count} {clinic.rating.label}
