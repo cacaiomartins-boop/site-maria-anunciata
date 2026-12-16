@@ -90,7 +90,7 @@ export const approach = {
 export const how = {
   title: "Psicoterapia online, *onde você estiver.*",
   text: "Atendo por videochamada, com escuta cuidadosa e sigilo. Basta um lugar reservado e fones de ouvido.",
-  audience: "Para adolescentes, adultos, casais e pessoas na terceira idade, no Brasil e no exterior.",
+  audience: "Para adolescentes, adultos, casais e pessoas na terceira idade, no Brasil e no exterior. Atendo das 15h às 21h (horário de Brasília), o que combina com a Costa Leste dos EUA, Portugal e Reino Unido.",
   steps: [
     { title: "Uma mensagem", text: "Você chama no WhatsApp e combinamos o dia e o horário." },
     { title: "Primeira entrevista gratuita", text: "Uma conversa de 30 minutos, com acolhimento, sem pressa e sem julgamentos. Você conta o que está vivendo, tira dúvidas e vê se faz sentido seguir comigo." },
@@ -111,7 +111,8 @@ export const faq = [
   { q: "Como é a primeira entrevista?", a: "É uma conversa gratuita de 30 minutos, sem pressa, para você tirar dúvidas e me conhecer. Você conta o que está vivendo, eu escuto e explico como posso ajudar. Ao final, você decide se quer seguir comigo." },
   { q: "A psicoterapia online funciona de verdade?", a: "Sim. Com um lugar reservado, boa conexão e fones de ouvido, a escuta e o vínculo se constroem pela tela. Muitas pessoas preferem pela praticidade." },
   { q: "Meus assuntos ficam em sigilo?", a: "Sim. O sigilo é um princípio do Código de Ética do Psicólogo e vale para todas as sessões e para qualquer idade." },
-  { q: "Como agendo e quanto custa?", a: "O agendamento é feito pelo WhatsApp. A primeira entrevista, de 30 minutos, é gratuita. Os valores das sessões eu informo por lá, de forma reservada. Emito recibo para você pedir reembolso ao seu plano de saúde, se ele permitir." },
+  { q: "Como agendo e quanto custa?", a: "O agendamento é feito pelo WhatsApp. A primeira entrevista, de 30 minutos, é gratuita. Os valores das sessões eu informo por lá, de forma reservada. Emito recibo digital pelo gov.br (Receita Saúde) e relatório para você pedir reembolso ao seu plano de saúde, conforme as regras do plano." },
+  { q: "Em quais horários você atende, no Brasil e no exterior?", a: "Das 15h às 21h, no horário de Brasília. Na Costa Leste dos EUA (Orlando, Miami, Nova York, Boston) o relógio fica 1 ou 2 horas atrás, então as sessões caem entre a tarde e o começo da noite. Em Portugal e no Reino Unido (Lisboa, Porto, Londres) fica 3 ou 4 horas à frente, e o começo dessa faixa coincide com o fim do expediente." },
   { q: "Quem você atende?", a: "Adolescentes, adultos, casais, pessoas na terceira idade e brasileiros que moram no exterior. Também faço supervisão clínica para estudantes e recém-formados em Psicologia. Não atendo crianças." },
   { q: "Preciso estar em crise para começar?", a: "Não. Muita gente começa por querer se conhecer melhor, melhorar uma relação ou fazer escolhas com mais segurança." },
 ];
@@ -119,7 +120,7 @@ export const faq = [
 export const contact = {
   title: "Dar o primeiro passo *pode ser só uma mensagem.*",
   text: "Conte em poucas palavras o que você procura. Respondo pelo WhatsApp, com calma e discrição. A primeira entrevista é gratuita e dura 30 minutos.",
-  hoursLine: "Atendimento online · horários combinados pelo WhatsApp", // TODO horários
+  hoursLine: "Atendimento online · das 15h às 21h (horário de Brasília)",
 };
 
 export const footer = {

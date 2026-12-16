@@ -276,9 +276,10 @@ export const themes: Theme[] = [
         { title: "Decidir com calma", text: "Pensar os próximos passos sem pressa e sem julgamento." },
       ],
       approach:
-        "Atendo brasileiros que vivem no exterior por videochamada, com a mesma escuta e o mesmo sigilo. Os horários são combinados pelo WhatsApp.",
+        "Atendo brasileiros que vivem no exterior por videochamada, com a mesma escuta e o mesmo sigilo. Os horários vão das 15h às 21h de Brasília e são combinados pelo WhatsApp.",
       faq: [
         { q: "Você atende quem mora fora do Brasil?", a: "Sim. O atendimento é por videochamada, então é possível de onde você estiver. Combinamos os horários pelo WhatsApp." },
+        { q: "Os horários funcionam para quem está nos EUA ou na Europa?", a: "Na Costa Leste dos EUA (como Orlando, Miami, Nova York e Boston), o relógio fica 1 ou 2 horas atrás de Brasília, e as sessões caem entre a tarde e o começo da noite. Em Portugal e no Reino Unido (como Lisboa, Porto e Londres), fica 3 ou 4 horas à frente, e o começo da minha faixa coincide com o fim do expediente." },
         { q: "O atendimento é em português?", a: "Sim. A psicoterapia acontece em português." },
       ],
     },
