@@ -8,6 +8,14 @@ import { WhatsAppButton } from "./WhatsAppButton";
 /** Link para uma seção da página inicial (funciona também a partir das outras páginas). */
 export function SectionLink({ href, className, children, onClick }: { href: string; className?: string; children: ReactNode; onClick?: () => void }) {
   const { pathname } = useLocation();
+  if (href.startsWith("/")) {
+    // Página própria (ex.: /terapia/brasileiros-no-exterior), não uma seção da inicial.
+    return (
+      <Link to={href} className={className} onClick={onClick}>
+        {children}
+      </Link>
+    );
+  }
   if (pathname === "/") {
     return (
       <a href={href} className={className} onClick={onClick}>

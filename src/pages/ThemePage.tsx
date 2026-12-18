@@ -111,7 +111,39 @@ function ThemeContent({ theme }: { theme: NonNullable<ReturnType<typeof themeByS
         </div>
       </section>
 
-      <section className="fit-section bg-blue-soft/70">
+      {p.zones && (
+        <section className="fit-section bg-blue-soft/70">
+          <div className="container-site w-full">
+            <FitBox>
+              <Reveal className="max-w-[40rem]">
+                <Eyebrow>Fusos horários</Eyebrow>
+                <h2 className="h2-section">{rich(p.zones.title)}</h2>
+                <p className="t-body mt-5">{p.zones.intro}</p>
+              </Reveal>
+              <Reveal as="ul" delay={120} className="mt-8 grid gap-6 md:grid-cols-2 lg:mt-[clamp(1rem,3.5svh,2rem)]">
+                {p.zones.items.map((z) => (
+                  <li key={z.place} className="rounded-[1.25rem] border border-line bg-cream/70 p-7 lg:p-[clamp(1.1rem,3svh,1.75rem)]">
+                    <h3 className="t-h3">{z.place}</h3>
+                    <p className="t-small mt-1 text-muted">{z.cities}</p>
+                    <p className="eyebrow mt-4 !text-accent">{z.diff}</p>
+                    <p className="t-body mt-2">{z.hours}</p>
+                  </li>
+                ))}
+              </Reveal>
+              <Reveal className="mt-8 lg:mt-[clamp(1rem,3svh,1.75rem)]">
+                <p className="t-body max-w-[40rem] font-display italic text-muted">{p.zones.note}</p>
+                <div className="mt-5">
+                  <WhatsAppButton message={msg} variant="outline">
+                    Combinar meu horário
+                  </WhatsAppButton>
+                </div>
+              </Reveal>
+            </FitBox>
+          </div>
+        </section>
+      )}
+
+      <section className={`fit-section ${p.zones ? "" : "bg-blue-soft/70"}`}>
         <div className="container-site w-full">
           <FitBox>
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">

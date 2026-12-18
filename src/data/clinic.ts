@@ -47,6 +47,7 @@ export const nav = [
   { label: "Abordagem", href: "#abordagem" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Dúvidas", href: "#duvidas" },
+  { label: "No exterior", href: "/terapia/brasileiros-no-exterior" },
 ];
 
 export const hero = {

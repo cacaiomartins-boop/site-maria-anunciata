@@ -17,6 +17,13 @@ export type Theme = {
     ways: { title: string; text: string }[];
     approach: string;
     faq: { q: string; a: string }[];
+    // Bloco opcional de fusos horários (só a página "Brasileiros no exterior").
+    zones?: {
+      title: string; // aceita *itálico*
+      intro: string;
+      items: { place: string; cities: string; diff: string; hours: string }[];
+      note: string;
+    };
   };
 };
 
@@ -277,6 +284,25 @@ export const themes: Theme[] = [
       ],
       approach:
         "Atendo brasileiros que vivem no exterior por videochamada, com a mesma escuta e o mesmo sigilo. Os horários vão das 15h às 21h de Brasília e são combinados pelo WhatsApp.",
+      zones: {
+        title: "Horários que *combinam com o seu fuso.*",
+        intro: "Atendo das 15h às 21h, no horário de Brasília. Veja como isso fica onde você mora:",
+        items: [
+          {
+            place: "Costa Leste dos EUA",
+            cities: "Orlando, Miami, Nova York, Boston",
+            diff: "1 a 2 horas atrás de Brasília",
+            hours: "Das 13h às 19h no inverno e das 14h às 20h no verão. Cabem bem no fim da tarde e no começo da noite.",
+          },
+          {
+            place: "Portugal e Reino Unido",
+            cities: "Lisboa, Porto, Londres",
+            diff: "3 a 4 horas à frente de Brasília",
+            hours: "As 15h de Brasília são 18h no inverno e 19h no verão. Os primeiros horários da tarde são os que mais combinam.",
+          },
+        ],
+        note: "Mora em outro país ou fuso? Me chame no WhatsApp e vemos juntos o melhor horário.",
+      },
       faq: [
         { q: "Você atende quem mora fora do Brasil?", a: "Sim. O atendimento é por videochamada, então é possível de onde você estiver. Combinamos os horários pelo WhatsApp." },
         { q: "Os horários funcionam para quem está nos EUA ou na Europa?", a: "Na Costa Leste dos EUA (como Orlando, Miami, Nova York e Boston), o relógio fica 1 ou 2 horas atrás de Brasília, e as sessões caem entre a tarde e o começo da noite. Em Portugal e no Reino Unido (como Lisboa, Porto e Londres), fica 3 ou 4 horas à frente, e o começo da minha faixa coincide com o fim do expediente." },
